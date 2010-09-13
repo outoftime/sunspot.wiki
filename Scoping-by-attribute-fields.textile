@@ -74,9 +74,13 @@ h2. Negating restrictions
 
 Opposite the @with@ method is the @without@ method, which can be used anywhere the @with@ method can be used and in the same ways; it simply negates the restriction:
 
+<pre>
+<code>
 Sunspot.search(Post) do
   without(:category_ids, 2)
 end
+</code>
+</pre>
 
 The above will match all documents who do not have the value 2 in their category_ids field.
 
@@ -84,10 +88,14 @@ h3. Exclusion by object identity
 
 The @without@ method also has a special function that does not have an analog in @with@, namely to exclude a specific instance from the search results. Passing an object that has an adapter registered with Sunspot will create this special type of restriction:
 
+<pre>
+<code>
 post = Post.find(params[:id])
 Sunspot.search(Post) do
   without(post)
 end
+</code>
+</pre>
 
 h2. Combining restrictions
 
