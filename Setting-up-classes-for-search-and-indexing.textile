@@ -19,12 +19,32 @@ end
 </code>
 </pre>
 
+h2. Ways to populate field data
+
+When Sunspot indexes a Ruby object, it extracts data from that object based on the setup and creates a Solr document. Sunspot has two methods of extracting field data, known as <i>attribute extraction</i> and <i>block extraction</i>.
+
+Most of the fields configured in the above setup use attribute extraction, which is to say they simply call a method on the object and index the return value. By default, the method name used is the same as the name of the field; however, a different method name can be specified with the @:using@ option. For example, the above setup indexes the return value of the @#featured?@ method in a field called @featured@.
+
+The @:author_names@ field in the above setup is an example of block extraction, which is to say the given block is evaluated in the context of the indexed objects, and its return value is indexed as field data. Block extraction is useful when the data with which you want to populate the field is useful only for that purpose; you can thus keep the logic in the search definition and avoid polluting your object's method namespace.
+
+Note that in block extraction, as with all of Sunspot's DSL blocks, your block can take an argument, in which case the object being indexed will be passed as the argument and the block will be evaluated in the calling context. So, the following would be equivalent:
+
+<pre>
+<code>
+text :author_names do |post|
+  post.authors.map { |author| author.full_name }
+end
+</code>
+</pre>
+
 h2. Text Fields
 
-The first three fields defined above, @:title@, @:body@, and @:author_names@, are text fields. When text fields are indexed, they are broken up into their constituent words and then processed using a definable set of filters (with Sunspot's default Solr installation, they're just lower-cased). This process is known as tokenization, and it's what allow text fields to be searched using fulltext matching. You can read more about tokenization and the available filter options on the "Solr wiki":http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters#head-bb662501514dc33e860ad6bdec83d4c629b4dc94
+The first three fields defined above, @:title@, @:body@, and @:author_names@, are text fields. When text fields are indexed, they are broken up into their constituent words and then processed using a definable set of filters (with Sunspot's default Solr installation, they're just lower-cased). This process is known as tokenization, and it's what allow text fields to be searched using fulltext matching. You can read more about tokenization and the available filter options on the "Solr wiki":http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters.
+
+h3. Boost
+
+When text fields are searched, each document is assigned a "relevance score":http://wiki.apache.org/solr/SolrRelevancyCookbook based on where the searched words appear in the document, how many times they appear in the document, and how common they are in the index as a whole. You can shape the relevance score by assigning <i>boost</i>, which at the field level tells Solr to assign higher relevance to search terms found in the field. For example, finding a search term in the @:title@ field above would give a result document a higher score than finding the same search term in the @:body@ field.
 
 h2. Attribute Fields
-
-h2. Methods of populating field data
 
 h2. Document-level boost
