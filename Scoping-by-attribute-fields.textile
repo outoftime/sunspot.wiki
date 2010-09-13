@@ -56,6 +56,35 @@ with(:category_ids).any_of([1, 3, 5])
 </code>
 </pre>
 
+h3. Scoping by empty values
+
+It's perfectly legal to pass @nil@ into an @equal_to@ restriction:
+
+Sunspot.search(Post) do
+  with(:expired_at, nil)
+end
+
+This will simply scope the search to results who do not have any value indexed in the @expired_at@ field. Passing nil as a value into any other restriction type is not permitted.
+
+h2. Negating restrictions
+
+Opposite the @with@ method is the @without@ method, which can be used anywhere the @with@ method can be used and in the same ways; it simply negates the restriction:
+
+Sunspot.search(Post) do
+  without(:category_ids, 2)
+end
+
+The above will match all documents who do not have the value 2 in their category_ids field.
+
+h3. Exclusion by object identity
+
+The @without@ method also has a special function that does not have an analog in @with@, namely to exclude a specific instance from the search results. Passing an object that has an adapter registered with Sunspot will create this special type of restriction:
+
+post = Post.find(params[:id])
+Sunspot.search(Post) do
+  without(post)
+end
+
 h2. Combining restrictions
 
 The simplest way to combine restrictions is to specify more than one within the search block; this will match documents to whom all of the restrictions apply:
@@ -70,3 +99,20 @@ end
 </pre>
 
 The above will match all documents whose published date is in the past, and whose blog_id is 1.
+
+h3. Disjunctions and conjunctions
+
+To combine scopes using OR semantics, use the @any_of@ method to group restrictions into a disjunction:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  any_of do
+    with(:expired_at).greater_than(Time.now)
+    with(:expired_at, nil)
+  end
+end
+</code>
+</pre>
+
+The above will match all documents whose expiration date is either in the future, or not set at all.
