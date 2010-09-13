@@ -1,0 +1,36 @@
+h2. Ordering
+
+Sunspot allows ordering on one or more fields using the @order_by@ method in the search DSL. @order_by@ may be called more than once, and the earlier calls will have higher ordering precedence than the later calls. Each call to the method should take the field name and either @:asc@ or @:desc@:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  order_by(:blog_id, :asc)
+  order_by(:created_at, :desc)
+end
+</code>
+</pre>
+
+Sunspot also provides the special method @order_by_random@, which uses Solr's RandomSortField to (usually) return results in a different order each time.
+
+h2. Pagination
+
+In Solr, _all searches are paginated_ . Sunspot sets a default of 30 results per page, although this can be changed globally (see below). To specify pagination explicitly, use the @paginate@ method, which takes two options: @:page@ and @:per_page@ (this should be familiar to anyone who has used WillPaginate). @:page@ is required.
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  paginate(:page => 2, :per_page => 15)
+end
+</code>
+</pre>
+
+h3. Chaging default pagination
+
+The default number of results to return per page (if no pagination is specified for a particular search) can be changed using the configuration API:
+
+<pre>
+<code>
+Sunspot.configuration.pagination.default_per_page = 30
+</code>
+</pre>
