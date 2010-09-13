@@ -19,6 +19,19 @@ end
 </code>
 </pre>
 
+If you're using Sunspot::Rails in a rails app, you can do the same inside a <code>searchable</code> block in the model:
+
+<pre>
+<code>
+class Post < ActiveRecord::Base
+  searchable do
+    text :title, :boost => 2.0
+    # etc.
+  end
+end
+</code>
+</pre>
+
 h2. Ways to populate field data
 
 When Sunspot indexes a Ruby object, it extracts data from that object based on the setup and creates a Solr document. Sunspot has two methods of extracting field data, known as <i>attribute extraction</i> and <i>block extraction</i>.
