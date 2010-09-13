@@ -1,6 +1,6 @@
 h2. Ordering
 
-Sunspot allows ordering on one or more fields using the @order_by@ method in the search DSL. @order_by@ may be called more than once, and the earlier calls will have higher ordering precedence than the later calls. Each call to the method should take the field name and either @:asc@ or @:desc@:
+Sunspot allows ordering on one or more non-text fields using the @order_by@ method in the search DSL. @order_by@ may be called more than once, and the earlier calls will have higher ordering precedence than the later calls. Each call to the method should take the field name and either @:asc@ or @:desc@:
 
 <pre>
 <code>
@@ -10,6 +10,8 @@ Sunspot.search(Post) do
 end
 </code>
 </pre>
+
+Note that ordering can not be done on text fields, and if ordering is needed on a text field, then a separate string field can be defined on the same content.
 
 Sunspot also provides the special method @order_by_random@, which uses Solr's RandomSortField to (usually) return results in a different order each time.
 
