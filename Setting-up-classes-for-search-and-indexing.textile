@@ -63,9 +63,9 @@ Attribute fields are also typed; the available types are @string@, @integer@, @f
 
 Attribute field definitions can take a number of options:
 
-<dt>@:multiple@ &lt;Boolean&gt;</dt>
-<dd>Whether the field should index multiple values (the method/block used to generate the data returns an Array). Multiple-value fields cannot be used for sorting, for reasons that are fairly obvious when you think about it.</dd>
-<dt>@:references@ &lt;Class&gt;</dt>
-<dd>Indicates that the values in this field act as a primary key for the specified class. This allows Sunspot to populate facet rows for this class with the referenced instance. See [[Drilling down with facets]] for more information.</dd>
-<dt>@:stored@ &lt;Boolean&gt;</dt>
-<dd>If true, the values in this field will be stored as well as indexed. When results are retrieved, stored field values are available in Hit objects, and can be accessed without making a database round-trip to populate the actual result instance.</dd>
+<dt>@:multiple@</dt>
+<dd>Boolean: Whether the field should index multiple values (the method/block used to generate the data returns an Array). Multiple-value fields cannot be used for sorting, for reasons that are fairly obvious when you think about it.</dd>
+<dt>@:references@</dt>
+<dd>Class: Indicates that the values in this field act as a primary key for the specified class. This allows Sunspot to populate facet rows for this class with the referenced instance. See [[Drilling down with facets]] for more information.</dd>
+<dt>@:stored@</dt>
+<dd>Boolean: If true, the values in this field will be stored as well as indexed. When results are retrieved, stored field values are available in Hit objects, and can be accessed without making a database round-trip to populate the actual result instance.</dd>
