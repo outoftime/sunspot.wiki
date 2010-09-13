@@ -4,7 +4,7 @@ Sunspot is most easily installed using RubyGems:
 
 <pre>
 <code>
-$ sudo gem install outoftime-sunspot --source=http://gems.github.com
+$ sudo gem install sunspot
 </code>
 </pre>
 
