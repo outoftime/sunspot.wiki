@@ -1,0 +1,19 @@
+h2. Initiating a search
+
+Sunspot searches are initiated with the @Sunspot.search@ method; the arguments are one or more classes to search for, and a block is (optionally) passed to construct the search. In the simplest case, a search for all instances of a class, no block is passed:
+
+<pre>
+<code>
+search = Sunspot.search(Post)
+</code>
+</pre>
+
+To search for more than one class at the same time, just pass multiple classes:
+
+<pre>
+<code>
+search = Sunspot.search(Post, Comment)
+</code>
+</pre>
+
+Building non-trivial searches using the block DSL is covered in the following chapters; this chapter covers working with the search results.
