@@ -26,6 +26,10 @@ Now that your rails app is setup, you need to start a solr instance for sunspot 
 
 <pre><code>sunspot-solr start -p 8982 -d solr/data/development -s solr --pid-dir=tmp/pids -l FINE --log-file=log/sunspot-solr-development.log</code></pre>
 
+And to stop the instance we can use:
+
+<pre><code>sunspot-solr stop -p 8982 -d solr/data/development -s solr --pid-dir=tmp/pids -l FINE --log-file=log/sunspot-solr-development.log</code></pre>
+
 h2. Websolr via Heroku
 
 In addition to the steps above, for "websolr":http://websolr.com we can use our private websolr url.  If you're on "Heroku":http://heroku.com you can see this by running @heroku config@ in your app's directory, or @heroku config --app app_name@ anywhere in the console.  If websolr is enabled for the app, you should see something like:
