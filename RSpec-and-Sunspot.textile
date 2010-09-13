@@ -13,3 +13,9 @@ Spec::Runner.configure do |config|
   end
 end
 </pre>
+
+Note: This did not work as expected with Sunspot v 1.1.0. My solution is to simply create a file called <code>sunspot.rb</code> in the <code>spec/support</code> folder, with the following line:
+
+<pre>
+Sunspot.session = Sunspot::Rails::StubSessionProxy.new(Sunspot.session)
+</pre>
