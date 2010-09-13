@@ -69,3 +69,20 @@ Attribute field definitions can take a number of options:
 <dd>Class: Indicates that the values in this field act as a primary key for the specified class. This allows Sunspot to populate facet rows for this class with the referenced instance. See [[Drilling down with facets]] for more information.</dd>
 <dt>@:stored@</dt>
 <dd>Boolean: If true, the values in this field will be stored as well as indexed. When results are retrieved, stored field values are available in Hit objects, and can be accessed without making a database round-trip to populate the actual result instance.</dd>
+<dt>@:trie@</dt>
+<dd>Boolean: *Numeric and time fields only.* Use a TrieField to store the data. Read on for what that means.</dd>
+
+h3. Attribute Field Types
+
+Attribute fields are typed data; Sunspot supports most of the standard types that Solr does. A field's type is determined by the method name used to define it, and can also be modified by certain options passed to the field. Here's an overview:
+
+<dt>String Fields</dt>
+<dd>String fields store string data. How is this different from text fields? A text field is _tokenized_, which is to say it's broken up into its constituent words; that's how fulltext search works. String fields, on the other hand, are just indexed as-is: the indexed data is exactly that string, from beginning to end.</dd>
+<dt>Numeric Fields</dt>
+<dd>The numeric field types are Integer, Long, Float, and Double. They're pretty self-explanatory: they index numbers.</dt>
+<dt>Time Fields</dt>
+<dd>Time fields store date/time data; they're the equivalent of Ruby's Time class.</dd>
+<dt>Date Fields</dt>
+<dd>Date fields store a date, but not a time. They're the equivalent of Ruby's Date class. Note that Solr does not provide a built-in Date type, so internally Sunspot still indexes these as date/times.</dd>
+<dt>Trie Fields</dt>
+<dd>This is a new type of field introduced in Solr 1.4, and first supported in Sunspot 1.0. Trie fields don't simply index numbers as-is: instead, they index the number at different levels of accuracy; you can think of it as indexing the ones place, tens place, hundreds place, etc., individually. This makes doing range searches *much* faster. Trie fields can index any numeric type, as well as times. To use a Trie field, pass @:trie => true@ as an option to your field definition. Read more about TrieFields here: http://lucene.apache.org/solr/api/org/apache/solr/schema/TrieField.html</dd>
