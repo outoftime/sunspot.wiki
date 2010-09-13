@@ -4,6 +4,7 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 
 # [[Installation and configuration]]
 # [[Setting up classes for search and indexing]]
+# [[Working with search]]
 # [[Fulltext search]]
 # [[Scoping by attribute fields]]
 # [[Ordering and pagination]]
