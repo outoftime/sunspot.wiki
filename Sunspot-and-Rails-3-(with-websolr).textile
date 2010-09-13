@@ -1,0 +1,42 @@
+h2. Installation
+
+First, you'll need to install the <code>sunspot</code> gem.  In your <code>Gemfile</code> add the line:
+
+<pre><code>gem 'sunspot', :require => 'sunspot'</code></pre>
+
+Then run the standard <code>bundle install</code> to retrieve the latest version of sunspot.
+
+Since we're not going to be using Sunspot::Rails, we need to copy the "adapters.rb":http://github.com/outoftime/sunspot/blob/master/sunspot_rails/lib/sunspot/rails/adapters.rb file to <code>lib/sunspot/rails</code>.
+
+Also we'll need to add the next couple of lines to <code>config/initializers/sunspot.rb</code>:
+
+<pre><code>require File.join(Rails.root, 'lib', 'sunspot', 'rails', 'adapters')
+
+# Sunspot.session = Sunspot::Rails.build_session
+Sunspot::Adapters::InstanceAdapter.register(Sunspot::Rails::Adapters::ActiveRecordInstanceAdapter, ActiveRecord::Base)
+Sunspot::Adapters::DataAccessor.register(Sunspot::Rails::Adapters::ActiveRecordDataAccessor, ActiveRecord::Base)</code></pre>
+
+Finally, we need to add connection string information to our environments.  For example, in <code>config/environments/development.rb</code> we'll add:
+
+<pre><code>Sunspot.config.solr.url = 'http://localhost:8982/solr'</code></pre>
+
+h2. Running Sunspot Without Rake Tasks
+
+Now that your rails app is setup, you need to start a solr instance for sunspot to connect to.  Locally we can run:
+
+<pre><code>TODO: sunspot code goes here</code></pre>
+
+h2. Websolr via Heroku
+
+In addition to the steps above, for "websolr":http://websolr.com we can use our private websolr url.  If you're on "Heroku":http://heroku.com you can see this by running <code>heroku config</code> in your app's directory, or <code>heroku config --app app_name</code> anywhere in the console.  If websolr is enabled for the app, you should see something like:
+
+<pre><code>WEBSOLR_PWD    => 12345abcde
+WEBSOLR_URL    => http://index.web...solr/1a2b3c4d5e
+WEBSOLR_USER   => heroku-12345abcde
+</code></pre>
+
+Take note of the (unfortunately truncated) <code>WEBSOLR_URL</code> variable.  The full url would be <code>http://index.websolr.com/solr/1a2b3c4d5e</code>.  Thus, in your <code>config/environments/production.rb</code> you need to add the line:
+
+<pre><code>Sunspot.config.solr.url = 'http://index.websolr.com/solr/1a2b3c4d5e'</code></pre>
+
+That should be all you need to do to get websolr working!
