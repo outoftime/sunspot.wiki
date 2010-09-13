@@ -1,4 +1,8 @@
 OVERVIEW
+http://outoftime.github.com/sunspot/docs/classes/Sunspot.html#M000001
+
+
+
 Sunspot modifies field names in a regular way while indexing and searching from ruby hash-parameters. 
 
 Were you to query a Sunspot-indexed record using a lower-level library like RSolr, you might see:
