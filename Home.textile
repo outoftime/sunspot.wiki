@@ -16,4 +16,4 @@ If you're new to Sunspot and using it with Rails, start with [[Adding Sunspot se
 # [[Building queries by hand]]
 # [[Working with adapters]]
 # [[Configuring Solr for use with Sunspot in development and production]]
-# [[Sunspot and Rails 3]]
+# [[Sunspot and Rails 3 (with websolr)]]
