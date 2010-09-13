@@ -36,7 +36,7 @@ If "WillPaginate":http://wiki.github.com/mislav/will_paginate has been loaded, S
 
 h2. Working with data directly from Solr
 
-Beyond the values needed to load result instances, Solr provides a few other pieces of information with search results. If the setup for the class of the result has stored fields, Solr will return the stored field values. And if the search being performed includes a keyword component, Solr will return relevance. In order to access that information, use the @Search#hits@ method, which returns a collection of @Sunspot::Search::Hit@ objects:
+Beyond the values needed to load result instances, Solr provides a few other pieces of information with search results. If the setup for the class of the result has stored fields, Solr will return the stored field values. And if the search being performed includes a keyword component, Solr will return a relevance score. In order to access that information, use the @Search#hits@ method, which returns a collection of @Sunspot::Search::Hit@ objects:
 
 <pre>
 <code>
