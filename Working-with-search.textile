@@ -20,7 +20,7 @@ Building non-trivial searches using the block DSL is covered in the following ch
 
 h2. Getting result objects
 
-The most basic information you want back from a search is the actual result objects; to get these, use the @Search#results@ method. Result objects are instances of the class(es) under search; so, if you are working with the results from @Sunspot.search(Post, Comment)@, @results@ will be an array of Post and Comment instances.
+The most basic information you want back from a search is the actual result objects; to get these, use the @Search#results@ method. Result objects are instances of the class(es) under search; so, the return value of @Sunspot.search(Post, Comment).results@ will be an array of Post and Comment instances.
 
 h3. Working with WillPaginate
 
