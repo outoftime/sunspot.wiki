@@ -1,0 +1,72 @@
+h2. The basics of scoping
+
+Scoping in Sunspot is the equivalent of placing conditions on a database query - values against which to compare fields are passed in and processed verbatim. Scopes in Sunspot's DSL are built using the @with@ method:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  with(:published_at).less_than(Time.now)
+end
+</code>
+</pre>
+
+This will send a query to Sunspot that is roughly the equivalent of the MySQL query:
+
+<pre>
+<code>
+SELECT `posts`.* FROM `posts` WHERE `published_at` < NOW();
+</code>
+</pre>
+
+The argument to the @with@ method is always the name of an attribute field (e.g., one defined using a type other than @text@). The chained method is the name of a restriction; the available restrictions are:
+
+<dt>@equal_to@</dt>
+<dd>Match all documents for whom this field contains exactly this value. For multi-valued fields, one of the values must match exactly (this pattern extends to all types of restrictions).</dd>
+<dt>@less_than@</dt>
+<dd>Match all documents for whom this field contains a value less than or equal to the given value.</dd>
+<dt>@greater_than@</dt>
+<dd>Match all documents for whom this field contains a value greater than or equal to the given value.</dd>
+<dt>@between@</dt>
+<dd>Match all documents for whom this field is between the values in the given range, inclusive. Value should be a Range or another object that responds to @first@ and @last@</dd>.
+<dt>@any_of@</dt>
+<dd>Match all documents for whom this field contains any of the given collection of values. Value should be an Array or other Enumerable.</dd>
+<dt>@all_of@</dt>
+<dd>Match all documents for whom this field contains all of the given collection of values. This is only meaningful when applied to multi-valued fields. Value should be an Array or other Enumerable.</dd>
+
+h3. Shorthand restrictions
+
+Sunspot also provides shorthand restrictions, wherein a second argument is passed to @with@; the restriction type is determined based on the class of the second argument:
+
+- If an Array is passed, an @any_of@ restriction is created.
+- If a Range is passed, a @between@ restriction is created.
+- Otherwise, an @equal_to@ restriction is created.
+
+For example, the following pairs of restriction calls are equivalent:
+
+<pre>
+<code>
+with(:blog_id, 1)
+with(:blog_id).equal_to(1)
+
+with(:average_rating, 3.0..5.0)
+with(:average_rating).between(3.0..5.0)
+
+with(:category_ids, [1, 3, 5])
+with(:category_ids).any_of([1, 3, 5])
+</code>
+</pre>
+
+h2. Combining restrictions
+
+The simplest way to combine restrictions is to specify more than one within the search block; this will match documents to whom all of the restrictions apply:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  with(:published_at).less_than(Time.now)
+  with(:blog_id, 1)
+end
+</code>
+</pre>
+
+The above will match all documents whose published date is in the past, and whose blog_id is 1.
