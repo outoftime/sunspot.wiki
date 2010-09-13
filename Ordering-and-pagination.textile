@@ -31,6 +31,6 @@ The default number of results to return per page (if no pagination is specified 
 
 <pre>
 <code>
-Sunspot.configuration.pagination.default_per_page = 30
+Sunspot.config.pagination.default_per_page = 30
 </code>
 </pre>
