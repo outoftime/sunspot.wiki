@@ -1,0 +1,67 @@
+h2. Installation
+
+First, you'll need to install <code>Sunspot::Rails</code>, which integrates Sunspot search seamlessly into your Rails app. This will install <code>Sunspot</code> and <code>RSolr</code> as dependencies.
+
+<pre><code>$ sudo gem install sunspot_rails</code></pre>
+
+Add it to your <code>config/environment.rb</code>:
+
+<pre><code>config.gem 'sunspot_rails', :lib => 'sunspot/rails'</code></pre>
+
+Run the generator to create the <code>config/sunspot.yml</code> file:
+
+<pre><code>$ script/generate sunspot</code></pre>
+
+To get the Sunspot rake tasks, you'll need to require the tasks from your app's <code>Rakefile</code>:
+
+<pre><code>require 'sunspot/rails/tasks'</code></pre>
+
+Now it's time to start Solr. Solr is a standalone HTTP server, but Sunspot comes packaged with a copy of it that's already configured to work with Sunspot; use the rake task to fire it up:
+
+<pre><code>$ rake sunspot:solr:start</code></pre>
+
+The first time you run this command, it will create a <code>solr/</code> directory in your Rails root. This contains Solr's configuration, as well as the actual data files for the Solr index. You'll probably want to add <code>solr/data</code> to your <code>.gitignore</code>. If you later would like to play with Solr's configuration (e.g., customizing the filter chain for text fields), you'll find the configuration files in <code>solr/conf</code>.
+
+h2. Model Configuration
+
+For our app, let's assume we've got a <code>Post</code> model, with <code>title</code> and <code>body</code> fields. To set it up for keyword search, we use the <code>searchable</code> method:
+
+<pre><code>class Post < ActiveRecord::Base
+  searchable do
+    text :title, :default_boost => 2
+    text :body
+  end
+end</code></pre>
+
+Note that <code>text</code> here means that you're creating a field that's fulltext-searchable. It'll be broken apart into individual keywords, and then those keywords will be matched against the words in keyword search queries. There are quite a few other field types, but <code>text</code> is the only one that is searched by keywords. See [[Setting up classes for search and indexing]] for more on the different types of fields and how they work.
+
+That <code>:default_boost</code> parameter means that, unless otherwise specified, words matching the <code>:title</code> field should be considered twice as relevant as words matching the <code>:body</code> field.
+
+Now that Sunspot knows how to index the <code>Post</code> model, we need to get the existing data into Solr. Any time a <code>Post</code> is created, updated, or destroyed, Sunspot::Rails will automatically make the change to the index; you only need to do a full reindex if you've added or changed a <code>searchable</code> definition for a model.
+
+<pre><code>$ rake sunspot:reindex</code></pre>
+
+h2. Adding search to your application
+
+Sunspot and Solr can do a lot more than simple keyword search, but since we'd like to have you up and running in five minutes, let's stick with that for now. Let's assume you've got a search form where a user types in some keywords, which submits a <code>:q</code> param to the <code>PostsController#search</code> method.
+
+<pre><code>class PostsController < ApplicationController
+  def search
+    @search = Post.search(:include => [:comments]) do
+      keywords(params[:q])
+    end
+  end
+end</code></pre>
+
+Our <code>@search</code> variable is assigned an object of class <code>Sunspot::Search</code>. Here's how we'll work with it in the view:
+
+<pre><code>.results
+  - @search.each_hit_with_result do |hit, post|
+    .result
+      %h2= h post.title
+      %h6== (#{h hit.score})
+      %p= h truncate(post.body, 100)
+.pagination
+  = will_paginate(@search.results)</code></pre>
+
+And there you have it -- awesome fulltext search in your Rails app. Now you're up and running, but there's a lot more to learn -- be sure to check out all the sections of the wiki to find out about all the powerful things Solr and Sunspot can do.
