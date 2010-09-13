@@ -130,3 +130,21 @@ end
 </pre>
 
 The above will match all documents whose expiration date is either in the future, or not set at all.
+
+Inside a disjunction, the @all_of@ method can be used to nest a set of restrictions combined with AND semantics:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  any_of do
+    with(:featured, true)
+    all_of do
+      with(:publshed_at).less_than(Time.now)
+      with(:expired_at).greater_than(Time.now)
+    end
+  end
+end
+</code>
+</pre>
+
+If desired, conjunctions and disjunctions can be nested to indefinite depths.
