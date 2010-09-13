@@ -41,6 +41,8 @@ WEBSOLR_USER   => heroku-12345abcde
 
 Take note of the @WEBSOLR_URL@ variable.  In your @config/environments/production.rb@ you need to add the line:
 
-<pre><code>Sunspot.config.solr.url = 'http://index.websolr.com/solr/1a2b3c4d5e'</code></pre>
+<pre><code>Sunspot.config.solr.url = ENV['WEBSOLR_URL']</code></pre>
+
+You may also need to login into "Websolr console":http://www.websolr.com/slices and change client type to *Sunpot 1.1 Experimental"
 
 That should be all you need to do to get websolr working!
