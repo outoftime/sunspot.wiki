@@ -24,7 +24,7 @@ The most basic information you want back from a search is the actual result obje
 
 h3. Working with WillPaginate
 
-If WillPaginate has been loaded, Sunspot will automatically integrate the @results@ method with it. So, in your template, this will work:
+If "WillPaginate":http://wiki.github.com/mislav/will_paginate has been loaded, Sunspot will automatically integrate the @results@ method with it. So, in your template, this will work:
 
 <pre>
 <code>
@@ -33,3 +33,22 @@ If WillPaginate has been loaded, Sunspot will automatically integrate the @resul
 </div>
 </code>
 </pre>
+
+h2. Working with data directly from Solr
+
+Beyond the values needed to load result instances, Solr provides a few other pieces of information with search results. If the setup for the class of the result has stored fields, Solr will return the stored field values. And if the search being performed includes a keyword component, Solr will return relevance. In order to access that information, use the @Search#hits@ method, which returns a collection of @Sunspot::Search::Hit@ objects:
+
+<pre>
+<code>
+<div class="results>
+  <% for hit in @search.hits -%>
+    <div class="result">
+      <h2><%= hit.stored(:title) %></h2>
+      <div class="score"><%= hit.score %></div>
+    </div>
+  <% end -%>
+</div>
+</code>
+</pre>
+
+Note that when working with Hit objects, the actual object referenced by the Hit is not instantiated until you call the @instance@ method, which then populates all of the Hit objects for the search in a batch. Clearly, stored fields are primarily useful if they allow you to work with hits without instantiating the results.
