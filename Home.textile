@@ -1,1 +1,14 @@
-Welcome to the sunspot wiki!
+h1. Sunspot Wiki
+
+Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in its architecture, the "API Docs":http://outoftime.github.com/sunspot/docs aren't always the most efficient way to learn about Sunspot's functionality. Thus, here is the wiki, which aims to cover Sunspot usage in a clear, topical way. Feel free to contribute!
+
+# [[Installation and configuration]]
+# [[Setting up classes for search and indexing]]
+# [[Fulltext search]]
+# [[Scoping by attribute fields]]
+# [[Ordering and pagination]]
+# [[Drilling down with facets]]
+# [[Dynamic fields]]
+# [[Building queries by hand]]
+# [[Working with adapters]]
+# [[Configuring Solr for use with Sunspot in development and production]]
