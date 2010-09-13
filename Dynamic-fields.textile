@@ -1,7 +1,35 @@
 OVERVIEW
-http://outoftime.github.com/sunspot/docs/classes/Sunspot.html#M000001
+"from the documentation":http://outoftime.github.com/sunspot/docs/classes/Sunspot.html#M000001
+
+"a category named 'Fruit' with 
+values of 'Banana', 'Apple', 'Orange', and 'Grape'.  On the search 
+results page, 'Fruit' should be displayed as a facet category with 
+counts for matches for 'Banana', 'Apple', 'Orange', and 'Grape' on any 
+text field of the document. "
+
+@
+class MyClass 
+  searchable do 
+    dynamic_integer :custom_category_ids, :multiple => true do 
+      custom_categories.inject(Hash.new { |h, k| h[k] = [] }) do |map, 
+custom_category| 
+        map[custom_category.id] << custom_category_values_for(custom_category) 
+      end 
+    end 
+  end 
+end 
+search = MyClass.search do 
+  dynamic(:custom_categories) do 
+    facet(some_custom_category.id) 
+  end 
+end 
+facet = search.facet(:custom_categories, some_custom_category.id)
+@
+
+excerpted from "this conversation":http://groups.google.com/group/ruby-sunspot/browse_thread/thread/fc20368a97652f0b
 
 
+==========
 
 Sunspot modifies field names in a regular way while indexing and searching from ruby hash-parameters. 
 
