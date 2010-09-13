@@ -27,7 +27,7 @@ The argument to the @with@ method is always the name of an attribute field (e.g.
 <dt>@greater_than@</dt>
 <dd>Match all documents for whom this field contains a value greater than or equal to the given value.</dd>
 <dt>@between@</dt>
-<dd>Match all documents for whom this field is between the values in the given range, inclusive. Value should be a Range or another object that responds to @first@ and @last@</dd>.
+<dd>Match all documents for whom this field is between the values in the given range, inclusive. Value should be a Range or another object that responds to @first@ and @last@.</dd>
 <dt>@any_of@</dt>
 <dd>Match all documents for whom this field contains any of the given collection of values. Value should be an Array or other Enumerable.</dd>
 <dt>@all_of@</dt>
