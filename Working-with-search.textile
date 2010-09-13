@@ -17,3 +17,19 @@ search = Sunspot.search(Post, Comment)
 </pre>
 
 Building non-trivial searches using the block DSL is covered in the following chapters; this chapter covers working with the search results.
+
+h2. Getting result objects
+
+The most basic information you want back from a search is the actual result objects; to get these, use the @Search#results@ method. Result objects are instances of the class(es) under search; so, if you are working with the results from @Sunspot.search(Post, Comment)@, @results@ will be an array of Post and Comment instances.
+
+h3. Working with WillPaginate
+
+If WillPaginate has been loaded, Sunspot will automatically integrate the @results@ method with it. So, in your template, this will work:
+
+<pre>
+<code>
+<div class="pagination">
+  <%= will_paginate(@search.results) %>
+</div>
+</code>
+</pre>
