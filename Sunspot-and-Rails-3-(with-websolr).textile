@@ -32,14 +32,14 @@ And to stop the instance we can use:
 
 h2. Websolr via Heroku
 
-In addition to the steps above, for "websolr":http://websolr.com we can use our private websolr url.  If you're on "Heroku":http://heroku.com you can see this by running @heroku config@ in your app's directory, or @heroku config --app app_name@ anywhere in the console.  If websolr is enabled for the app, you should see something like:
+In addition to the steps above, for "websolr":http://websolr.com we can use our private websolr url.  If you're on "Heroku":http://heroku.com you can see this by running @heroku config --long@ in your app's directory, or @heroku config --app app_name --long@ anywhere in the console.  If websolr is enabled for the app, you should see something like:
 
 <pre><code>WEBSOLR_PWD    => 12345abcde
-WEBSOLR_URL    => http://index.web...solr/1a2b3c4d5e
+WEBSOLR_URL    => http://index.websolr.com/solr/1a2b3c4d5e
 WEBSOLR_USER   => heroku-12345abcde
 </code></pre>
 
-Take note of the (unfortunately truncated) @WEBSOLR_URL@ variable.  The full url would be @http://index.websolr.com/solr/1a2b3c4d5e@.  Thus, in your @config/environments/production.rb@ you need to add the line:
+Take note of the @WEBSOLR_URL@ variable.  In your @config/environments/production.rb@ you need to add the line:
 
 <pre><code>Sunspot.config.solr.url = 'http://index.websolr.com/solr/1a2b3c4d5e'</code></pre>
 
