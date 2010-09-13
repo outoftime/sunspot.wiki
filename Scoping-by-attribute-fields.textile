@@ -60,9 +60,13 @@ h3. Scoping by empty values
 
 It's perfectly legal to pass @nil@ into an @equal_to@ restriction:
 
+<pre>
+<code>
 Sunspot.search(Post) do
   with(:expired_at, nil)
 end
+</code>
+</pre>
 
 This will simply scope the search to results who do not have any value indexed in the @expired_at@ field. Passing nil as a value into any other restriction type is not permitted.
 
