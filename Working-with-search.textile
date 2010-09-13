@@ -69,7 +69,7 @@ Solr is currently not built to handle "real-time" search; in other words, an app
 
 Sunspot operates on a doctrine of "assumed inconsistency": it doesn't break if the Solr results reference an object that doesn't actually exist in the database. Instead, when using the @#results@ and @#each_hit_with_result@ method, Sunspot will simply return the results that it finds in your data store, and throw away the references to results that it doesn't.
 
-The @#hits@ method operates a bit differently, because it is designed to allow you to work with Solr search data without ever touching your database, if you so desire. Thus, it doesn't by default check the results against the data store. If you want to return only Hit objects that reference results that are confirmed to exist in your data store, pass <code>@:verify => true</code> as an option into the @#hits@ method.
+The @#hits@ method operates a bit differently, because it is designed to allow you to work with Solr search data without ever touching your database, if you so desire. Thus, it doesn't by default check the results against the data store. If you want to return only Hit objects that reference results that are confirmed to exist in your data store, pass <code>:verify => true</code> as an option into the @#hits@ method.
 
 h3. Other data in your search
 
