@@ -1,8 +1,6 @@
 In order for objects to be indexed and searched using Sunspot, their class must be configured for search. Configuration tells Sunspot what fields should be indexed, how to get the data for those fields, and a few other class-specific options. In order to configure a class for Sunspot, use the @Sunspot.setup@ method. Let's start with an example -- a Post model for a blog -- followed by a discussion of what is contained therein:
 
-<pre>
-<code>
-Sunspot.setup(Post) do
+<pre><code>Sunspot.setup(Post) do
   text :title, :boost => 2.0
   text :body
   text :author_names do
@@ -15,22 +13,16 @@ Sunspot.setup(Post) do
   time :published_at
   boolean :featured, :using => :featured?
   boost { featured? ? 2.0 : 1.0 }
-end
-</code>
-</pre>
+end</code></pre>
 
 If you're using Sunspot::Rails in a rails app, you can do the same inside a <code>searchable</code> block in the model:
 
-<pre>
-<code>
-class Post < ActiveRecord::Base
+<pre><code>class Post < ActiveRecord::Base
   searchable do
     text :title, :boost => 2.0
     # etc.
   end
-end
-</code>
-</pre>
+end</code></pre>
 
 h2. Ways to populate field data
 
@@ -42,13 +34,9 @@ The @:author_names@ field in the above setup is an example of block extraction, 
 
 Note that in block extraction, as with all of Sunspot's DSL blocks, your block can take an argument, in which case the object being indexed will be passed as the argument and the block will be evaluated in the calling context. So, the following would be equivalent:
 
-<pre>
-<code>
-text :author_names do |post|
+<pre><code>text :author_names do |post|
   post.authors.map { |author| author.full_name }
-end
-</code>
-</pre>
+end</code></pre>
 
 h2. Text Fields
 
@@ -60,13 +48,9 @@ When text fields are searched, each document is assigned a "relevance score":htt
 
 As well as specifying field boost, you can also assign a document boost, which will make certain documents globally more relevant than others, regardless of search terms. Use the @boost@ method in the DSL to assign document boost, as in the last line of the block in the example. As with field definitions, document boost can be extracted using attribute or block extraction; the above example uses block extraction. Document boost can also be specified statically, thus giving all objects of the class under setup the same boost:
 
-<pre>
-<code>
-Sunspot.setup(Comment) do
+<pre><code>Sunspot.setup(Comment) do
   boost 1.2
-end
-</code>
-</pre>
+end</code></pre>
 
 h2. Attribute Fields
 
