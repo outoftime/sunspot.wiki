@@ -21,6 +21,8 @@ end
 
 h2. Text Fields
 
+The first three fields defined above, @:title@, @:body@, and @:author_names@, are text fields. When text fields are indexed, they are broken up into their constituent words and then processed using a definable set of filters (with Sunspot's default Solr installation, they're just lower-cased). This process is known as tokenization, and it's what allow text fields to be searched using fulltext matching. You can read more about tokenization and the available filter options on the "Solr wiki":http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters#head-bb662501514dc33e860ad6bdec83d4c629b4dc94
+
 h2. Attribute Fields
 
 h2. Methods of populating field data
