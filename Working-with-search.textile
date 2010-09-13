@@ -51,4 +51,31 @@ Beyond the values needed to load result instances, Solr provides a few other pie
 </code>
 </pre>
 
-Note that when working with Hit objects, the actual object referenced by the Hit is not instantiated until you call the @instance@ method, which then populates all of the Hit objects for the search in a batch. Clearly, stored fields are primarily useful if they allow you to work with hits without instantiating the results.
+Note that when working with Hit objects, the actual object referenced by the Hit is not instantiated unless you call the @instance@ method, which then populates all of the Hit objects for the search in a batch. Clearly, stored fields are primarily useful if they contain enough relevant data that you don't need to instantiate the result objects.
+
+To get the total number of results in the index matching your search criteria, use the @Search#total@ method.
+
+h2. Working with facets
+
+Facet results are retrieved using the @Search#facet@ method, which takes a single argument: for field and time-range facets, the argument is the name of the field being faceted upon; for query facets, the argument is whatever name you gave the facet when building the search.
+
+All facet objects expose a single method, @rows@, which returns a collection of FacetRow objects. FacetRows expose two methods: @count@, which tells the total number of documents matching the search results with the row's value (or matching the row's query); and @value@. For field facets, @value@ is simply the value for the given field associated with that row; for time-range facets, @value@ is a Range object representing the time range associated with that row; and for query facets, @value@ is whatever you defined it as when building the search.
+
+h3. Instantiated facets
+
+For fields set up with the @:references@ option, Sunspot will create instantiated facets in place of normal field facets. Instantiated facet rows respond to the @instance@ method, which loads the instance whose primary key is the value of the facet row. As with @hits@, instantiated facet instances are lazy-loaded, but when @instance@ is called on any facet row, all the instances for that facet will be batch-loaded.
+
+Here's an example of working with instantiated facet results:
+
+<pre>
+<code>
+<div class="facets">
+  <h3>Browse by Category</h3>
+  <ul class="facet">
+    <% for row in @search.facet(:category_ids).rows -%>
+      <li><%= link_to(row.instance.name, url_for(:category_id => row.value)) %> (<%= row.count %>)</li>
+    <% end -%>
+  </ul>
+</div>
+</code>
+</pre>
