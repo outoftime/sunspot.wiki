@@ -2,6 +2,8 @@ h1. Sunspot Wiki
 
 Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in its architecture, the "API Docs":http://outoftime.github.com/sunspot/docs aren't always the most efficient way to learn about Sunspot's functionality. Thus, here is the wiki, which aims to cover Sunspot usage in a clear, topical way. Feel free to contribute!
 
+If you're new to Sunspot and using it with Rails, start with [[Adding Sunspot search to Rails in 5 minutes or less]]
+
 # [[Installation and configuration]]
 # [[Setting up classes for search and indexing]]
 # [[Working with search]]
