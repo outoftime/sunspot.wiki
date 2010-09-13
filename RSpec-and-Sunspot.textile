@@ -1,13 +1,15 @@
-If you want to prevent any test from running a solr search, which you probably do, you can do so within your `spec_helper.rb` as opposed to having to do it in lots of `describe` blocks. The code below has been tested and works with sunspot/sunspot-rails v1.0.3.
+If you want to prevent any test from running a Solr search, which you probably do, you can do so within your <code>spec_helper.rb</code> as opposed to having to do it in lots of <code>describe</code> blocks. The code below has been tested and works with <code>sunspot</code>/<code>sunspot-rails</code> <code>v1.0.3</code>.
 
-    require 'sunspot/rails/spec_helper'
+<pre>
+require 'sunspot/rails/spec_helper'
 
-    Spec::Runner.configure do |config|
-      config.before(:each) do
-        ::Sunspot.session = ::Sunspot::Rails::StubSessionProxy.new(::Sunspot.session)
-      end
+Spec::Runner.configure do |config|
+  config.before(:each) do
+    ::Sunspot.session = ::Sunspot::Rails::StubSessionProxy.new(::Sunspot.session)
+  end
 
-      config.after(:each) do
-        ::Sunspot.session = ::Sunspot.session.original_session
-      end
-    end
+  config.after(:each) do
+    ::Sunspot.session = ::Sunspot.session.original_session
+  end
+end
+</pre>
