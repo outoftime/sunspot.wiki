@@ -57,4 +57,8 @@ end
 
 h2. Attribute Fields
 
+Attribute fields are the focus of most of the other components of search: scoping, faceting, ordering, etc. The fields @:title@, @:blog_id@, @:category_ids@, @:average_rating@, @:published_at@, and @:featured@ are all attribute fields. Unlike text fields, attribute fields are not tokenized: they are indexed and searched verbatim, similarly to how columns are saved and queried in a relational database.
+
+Attribute fields are also typed; the available types are @string@, @integer@, @float@, @time@, @date@, and @boolean@. As illustrated by the example above, the method called in the DSL is the type of the field being defined. There is also a special type @class@, which is used to store the class name of each indexed object; it should not be used explicitly.
+
 h2. Document-level boost
