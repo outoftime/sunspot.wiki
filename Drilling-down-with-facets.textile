@@ -1,0 +1,20 @@
+Solr's powerful faceting feature allows easy construction of drill-down search/browse interfaces. The purpose of faceting is to determine, given a query, how many documents would be matched if a further restriction were placed on that query. Facets take two main forms: field facets (including the extra functionality for time fields), and query facets.
+
+h2. Field Facets
+
+The simplest and most widely useful type of facet that Solr provides is the field facet. Given a query and a field, a field facet will determine all of the values for that field which are contained by a document matching the query; further, it will determine how many documents match each value.
+
+Sunspot uses the @facet@ method in the DSL to specify field facets. The @facet@ method can take one or more field name arguments, followed optionally by a hash of options (which will be applied to the facets for all of the specified fields). Let's take a simple example, a single field facet with no options:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  with(:blog_id, 1)
+  facet(:category_ids)
+end
+</code>
+</pre>
+
+The @facet@ call tells Solr, "return a list of all of the category IDs that documents in Blog 1 have, with a count of documents matching each category ID". See [[Working with search]] for details on how to access that information from the Search object.
+
+A couple of important things to note about the example above. First, the scope of the search matters for faceting: the category IDs returned by the facet will _only be the ones contained by documents in Blog 1_ . Second, faceting is not limited to the actual set of (paginated) documents returned by the search -- for the purposes of calculating facets, all documents matching the search scope are used.
