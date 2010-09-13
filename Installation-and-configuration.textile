@@ -1,0 +1,34 @@
+h2. Installation
+
+Sunspot is most easily installed using RubyGems:
+
+<pre>
+<code>
+$ sudo gem install outoftime-sunspot --source=http://gems.github.com
+</code>
+</pre>
+
+If you use an alternate system of package management, you can pull Sunspot from @git://github.com/outoftime/sunspot.git@.
+
+h2. Starting up Solr
+
+Sunspot comes with a prepackaged instance of Solr, which makes it easy to get started in development mode. To start Sunspot's Solr instance, run:
+
+<pre>
+<code>
+$ sunspot-solr start
+</code>
+</pre>
+
+This will store the index data in your operating system's temporary directory - see [[Configuring Solr for use with Sunspot in development and production]] for more options available when when running the packaged Solr instance.
+
+h2. Configuration
+
+Sunspot is configured using the @Sunspot.config@ object. The following options are available:
+
+<dt>@Sunspot.config.http_client@</dt>
+<dd>Which HTTP library to use to connect to Solr. The default is @:net_http@, which indicates the use of the standard library's Net::HTTP library. The other option is @:curb@, which uses Ruby LibCURL bindings, and is much faster.</dd>
+<dt>@Sunspot.config.solr.url@</dt>
+<dd>The URL at which to connect to Solr. The default is @http://127.0.0.1:8983/solr@
+<dt>@Sunspot.config.pagination.default_per_page@</dt>
+<dd>The number of results to return per page if not specified in the search. The default is 30.</dd>
