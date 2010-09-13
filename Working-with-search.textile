@@ -44,6 +44,25 @@ Beyond the actual result instances, Solr provides a few other pieces of informat
 
 Note that when working with Hit objects, the actual object referenced by the Hit is not instantiated unless you call the @result@ method, which then populates all of the Hit objects for the search in a batch. Clearly, stored fields are primarily useful if they contain enough relevant data that you don't need to instantiate the result objects.
 
+h3. Keyword highlighting
+
+If you requested keyword highlighting on your search, the @Hit@ objects will give you access to highlighted phrases via the @highlights@ method. You can optionally pass a field name to that method, in which case you'll only get the highlights in that field; otherwise, you'll get any matching highlights. There's also the @#highlight@ method, which must be passed a field name and returns the first highlight for the given field, if there is one.
+
+Highlight objects expose the @#format@ method, which takes a block that formats each highlighted fragment. This allows you to put highlight formatting logic where it belongs: in your view layer.
+
+Here's an example of working with highlighted search results:
+
+<pre><code><ul class="search_results">
+  <% @search.each_hit_with_result do |hit, post| -%>
+    <li>
+      <h3><%= h(post.title) %></h3>
+      <p class="summary"><%= hit.highlight(:body).format { |fragment| content_tag(:em, fragment) } %></p>
+    </li>
+  <% end -%>
+</ul></code></pre>
+
+In that example, each highlighted keyword is wrapped in an @<em>@ tag.
+
 h3. Assumed inconsistency and verified hits
 
 Solr is currently not built to handle "real-time" search; in other words, an application that experiences highly frequent writes can't expect to always have its Solr index completely up to date. While having your index out of sync for a few seconds or minutes after an add or update operation is usually tolerable, after a delete operation an out-of-sync state can be highly problematic. If your search is returning results that don't actually exist in your database, you may end up with broken links in your search result page.
@@ -60,7 +79,7 @@ h2. Working with facets
 
 Facet results are retrieved using the @Search#facet@ method, which takes a single argument: for field and time-range facets, the argument is the name of the field being faceted upon; for query facets, the argument is whatever name you gave the facet when building the search.
 
-All facet objects expose a single method, @rows@, which returns a collection of @FacetRow@ objects. @FacetRow@s expose two methods: @count@, which tells the total number of documents matching the search results with the row's value (or matching the row's query); and @value@. For field facets, @value@ is simply the value for the given field associated with that row; for time-range facets, @value@ is a Range object representing the time range associated with that row; and for query facets, @value@ is whatever you defined it as when building the search.
+All facet objects expose a single method, @rows@, which returns a collection of @FacetRow@ objects. <code>FacetRow</code>s expose two methods: @count@, which tells the total number of documents matching the search results with the row's value (or matching the row's query); and @value@. For field facets, @value@ is simply the value for the given field associated with that row; for time-range facets, @value@ is a Range object representing the time range associated with that row; and for query facets, @value@ is whatever you defined it as when building the search.
 
 h3. Instantiated facets
 
