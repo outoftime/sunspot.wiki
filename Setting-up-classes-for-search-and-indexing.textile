@@ -1,0 +1,28 @@
+In order for objects to be indexed and searched using Sunspot, their class must be configured for search. Configuration tells Sunspot what fields should be indexed, how to get the data for those fields, and a few other class-specific options. In order to configure a class for Sunspot, use the @Sunspot.setup@ method. Let's start with an example -- a Post model for a blog -- followed by a discussion of what is contained therein:
+
+<pre>
+<code>
+Sunspot.setup(Post) do
+  text :title, :boost => 2.0
+  text :body
+  text :author_names do
+    authors.map { |author| author.full_name }
+  end
+  string :title, :stored => true
+  integer :blog_id, :references => Blog
+  integer :category_ids, :references => Category, :multiple => true
+  float :average_rating
+  time :published_at
+  boolean :featured, :using => :featured?
+  boost { featured? ? 2.0 : 1.0 }
+end
+</code>
+</pre>
+
+h2. Text Fields
+
+h2. Attribute Fields
+
+h2. Methods of populating field data
+
+h2. Document-level boost
