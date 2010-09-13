@@ -61,4 +61,11 @@ Attribute fields are the focus of most of the other components of search: scopin
 
 Attribute fields are also typed; the available types are @string@, @integer@, @float@, @time@, @date@, and @boolean@. As illustrated by the example above, the method called in the DSL is the type of the field being defined. There is also a special type @class@, which is used to store the class name of each indexed object; it should not be used explicitly.
 
-h2. Document-level boost
+Attribute field definitions can take a number of options:
+
+<dt>@:multiple@ &lt;Boolean&gt;</dt>
+<dd>Whether the field should index multiple values (the method/block used to generate the data returns an Array). Multiple-value fields cannot be used for sorting, for reasons that are fairly obvious when you think about it.</dd>
+<dt>@:references@ &lt;Class&gt;</dt>
+<dd>Indicates that the values in this field act as a primary key for the specified class. This allows Sunspot to populate facet rows for this class with the referenced instance. See [[Drilling down with facets]] for more information.</dd>
+<dt>@:stored@ &lt;Boolean&gt;</dt>
+<dd>If true, the values in this field will be stored as well as indexed. When results are retrieved, stored field values are available in Hit objects, and can be accessed without making a database round-trip to populate the actual result instance.</dd>
