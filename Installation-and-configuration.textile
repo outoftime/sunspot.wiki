@@ -16,7 +16,7 @@ Sunspot comes with a prepackaged instance of Solr, which makes it easy to get st
 
 <pre>
 <code>
-sunspot-solr start -p 8982 -d solr/data/development -s solr --pid-dir=tmp/pids -l FINE --log-file=log/sunspot-solr-development.log
+sunspot-solr start
 </code>
 </pre>
 
