@@ -45,6 +45,16 @@ h3. Boost
 
 When text fields are searched, each document is assigned a "relevance score":http://wiki.apache.org/solr/SolrRelevancyCookbook based on where the searched words appear in the document, how many times they appear in the document, and how common they are in the index as a whole. You can shape the relevance score by assigning <i>boost</i>, which at the field level tells Solr to assign higher relevance to search terms found in the field. For example, finding a search term in the @:title@ field above would give a result document a higher score than finding the same search term in the @:body@ field.
 
+As well as specifying field boost, you can also assign a document boost, which will make certain documents globally more relevant than others, regardless of search terms. Use the @boost@ method in the DSL to assign document boost, as in the last line of the block in the example. As with field definitions, document boost can be extracted using attribute or block extraction; the above example uses block extraction. Document boost can also be specified statically, thus giving all objects of the class under setup the same boost:
+
+<pre>
+<code>
+Sunspot.setup(Comment) do
+  boost 1.2
+end
+</code>
+</pre>
+
 h2. Attribute Fields
 
 h2. Document-level boost
