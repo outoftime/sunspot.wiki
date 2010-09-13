@@ -70,6 +70,8 @@ end
 
 This will simply scope the search to results who do not have any value indexed in the @expired_at@ field. Passing nil as a value into any other restriction type is not permitted.
 
+Note that, other than passing @nil@ into an equality restriction, no restriction will ever match a field that has no value. For instance, neither @with(:published_at).less_than(Time.now)@ nor @with(:published_at).greater_than(Time.now)@ will match documents which have no @published_at@ set at all. This will come as a surprise to those who are used to SQL queries but is a natural fact of the way Solr's range queries work. See the _Disjunctions and conjunctions_ section below for information on how a restriction can be built that matches both values less than a given value and documents that don't have the field indexed at all.
+
 h2. Negating restrictions
 
 Opposite the @with@ method is the @without@ method, which can be used anywhere the @with@ method can be used and in the same ways; it simply negates the restriction:
