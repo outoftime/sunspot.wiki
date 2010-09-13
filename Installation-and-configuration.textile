@@ -15,9 +15,7 @@ h2. Starting up Solr
 Sunspot comes with a prepackaged instance of Solr, which makes it easy to get started in development mode. To start Sunspot's Solr instance, run:
 
 <pre>
-<code>
-$ sunspot-solr start
-</code>
+<code>sunspot-solr start -p 8982 -d solr/data/development -s solr --pid-dir=tmp/pids -l FINE --log-file=log/sunspot-solr-development.log</code>
 </pre>
 
 This will store the index data in your operating system's temporary directory - see [[Configuring Solr for use with Sunspot in development and production]] for more options available when when running the packaged Solr instance.
