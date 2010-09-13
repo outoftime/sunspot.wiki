@@ -25,3 +25,20 @@ Sunspot.search(Post) do
 end
 </code>
 </pre>
+
+h2. Working with relevance score
+
+When fulltext search is performed, Solr assigns a relevance score to each result. Though these scores have no meaning in an absolute sense, they are meaningful when the scores of results for a given search are compared to each other. Hit objects provide the @score@ method:
+
+<pre>
+<code>
+<div class="results">
+  <% for hit in @search.hits -%>
+    <div class="result">
+      <h2><%= hit.instance.title %></h2>
+      <p class="score"><%= hit.score %></p>
+    </div>
+  <% end %>
+</div>
+</code>
+</pre>
