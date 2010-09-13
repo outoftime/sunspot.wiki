@@ -11,7 +11,7 @@ end
 </code>
 </pre>
 
-Note that ordering can not be done on text fields, and if ordering is needed on a text field, then a separate string field can be defined on the same content.
+Note that ordering cannot be done on text fields, and if ordering is needed on a text field, then a separate string field can be defined on the same content.
 
 Sunspot also provides the special method @order_by_random@, which uses Solr's RandomSortField to (usually) return results in a different order each time.
 
