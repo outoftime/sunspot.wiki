@@ -1,3 +1,5 @@
+h1. OLD See [[Using-Sunspot-With-Rails]] instead
+
 h2. Installation
 
 First, you'll need to install the @sunspot@ gem.  In your @Gemfile@ add the line:
