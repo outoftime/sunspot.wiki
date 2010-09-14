@@ -1,15 +1,13 @@
-h1. For Rails 3:
+h2. For Rails 3
 
-h2. In bundler add the following line (no longer need lib or require)
+In bundler add the following line (no longer need lib or require)
+<pre><code>gem "sunspot_rails", ">= 1.2.rc3"</code></pre>
 
-bq. 
-gem "sunspot_rails", ">= 1.2.rc3"
-
-h2. In your terminal run:
-
-bq. 
+In your terminal run:
+<pre><code>
 bundle install
 rails generate sunspot_rails:install
 rake sunspot:solr:start
 rake sunspot:reindex
+</code></pre>
 
