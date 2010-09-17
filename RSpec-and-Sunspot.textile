@@ -16,11 +16,13 @@ Spec::Runner.configure do |config|
 end
 </pre>
 
-Note: This did not work as expected with Sunspot v 1.1.0. Instead, create a file called <code>sunspot.rb</code> in the <code>spec/support</code> folder, with the following line:
+Note: This does not work with Sunspot v 1.1.0. Instead, create a file called <code>sunspot.rb</code> in the <code>spec/support</code> folder, with the following line:
 
 <pre>
 Sunspot.session = Sunspot::Rails::StubSessionProxy.new(Sunspot.session)
 </pre>
+
+Note that if you're using will_paginate, your code may break, because Sunspot.search.results will be an empty array instead of a WillPaginate::Collection.
 
 h2. Running Sunspot during testing
 
