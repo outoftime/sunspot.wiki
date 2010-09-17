@@ -1,3 +1,5 @@
+h2. Stubbing out Sunspot during testing
+
 If you want to prevent any test from running a Solr search, which you probably do, you can do so within your <code>spec_helper.rb</code> as opposed to having to do it in lots of <code>describe</code> blocks. The code below has been tested and works with <code>sunspot</code>/<code>sunspot-rails</code> <code>v1.0.3</code>.
 
 <pre>
@@ -14,8 +16,25 @@ Spec::Runner.configure do |config|
 end
 </pre>
 
-Note: This did not work as expected with Sunspot v 1.1.0. My solution is to simply create a file called <code>sunspot.rb</code> in the <code>spec/support</code> folder, with the following line:
+Note: This did not work as expected with Sunspot v 1.1.0. Instead, create a file called <code>sunspot.rb</code> in the <code>spec/support</code> folder, with the following line:
 
 <pre>
 Sunspot.session = Sunspot::Rails::StubSessionProxy.new(Sunspot.session)
 </pre>
+
+h2. Running Sunspot during testing
+
+It's also possible to start up a Solr instance for tests. This is what I'm doing with v1.1.0 and Rails v2.3.8:
+
+<pre>
+pid = fork { Sunspot::Rails::Server.new.run }
+sleep 5 # allow some time for the instance to spin up
+
+at_exit do
+  `ps ax|egrep "solr.*test"|grep -v grep|awk '{print $1}'|xargs kill`
+end
+</pre>
+
+Note that this works even if you have a Solr instance running for development, because Sunspot::Rails::Server is smart enough to create a different instance based on RAILS_ENV.
+
+"Why not use Sunspot::Rails::Server.new.start, which spins off its own process and manages a pid file?" you might ask. Well, because something about the way it forks screws up Rails. Somehow it ends up running all the tests twice, with ActiveRecord's database connection broken for half of them.
