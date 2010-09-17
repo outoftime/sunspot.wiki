@@ -24,7 +24,7 @@ Sunspot.session = Sunspot::Rails::StubSessionProxy.new(Sunspot.session)
 
 h2. Running Sunspot during testing
 
-It's also possible to start up a Solr instance for tests. This is what I'm doing with v1.1.0 and Rails v2.3.8:
+It's also possible to start up a Solr instance for tests. This is what I came up with for v1.1.0 and Rails v2.3.8 (adapted from [[this blog post|http://blog.trydionel.com/2010/02/06/testing-sunspot-with-cucumber/]]):
 
 <pre>
 pid = fork { Sunspot::Rails::Server.new.run }
