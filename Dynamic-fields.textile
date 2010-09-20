@@ -1,5 +1,5 @@
-OVERVIEW
-"from the documentation":http://outoftime.github.com/sunspot/docs/classes/Sunspot.html#M000001
+*OVERVIEW*
+from the documentation: [[http://outoftime.github.com/sunspot/docs/classes/Sunspot.html#M000001]]
 
 "a category named 'Fruit' with 
 values of 'Banana', 'Apple', 'Orange', and 'Grape'.  On the search 
@@ -7,12 +7,11 @@ results page, 'Fruit' should be displayed as a facet category with
 counts for matches for 'Banana', 'Apple', 'Orange', and 'Grape' on any 
 text field of the document. "
 
-@
+```ruby
 class MyClass 
   searchable do 
     dynamic_integer :custom_category_ids, :multiple => true do 
-      custom_categories.inject(Hash.new { |h, k| h[k] = [] }) do |map, 
-custom_category| 
+      custom_categories.inject(Hash.new { |h, k| h[k] = [] }) do |map, custom_category| 
         map[custom_category.id] << custom_category_values_for(custom_category) 
       end 
     end 
@@ -24,7 +23,7 @@ search = MyClass.search do
   end 
 end 
 facet = search.facet(:custom_categories, some_custom_category.id)
-@
+```
 
 excerpted from "this conversation":http://groups.google.com/group/ruby-sunspot/browse_thread/thread/fc20368a97652f0b
 
@@ -34,12 +33,15 @@ excerpted from "this conversation":http://groups.google.com/group/ruby-sunspot/b
 Sunspot modifies field names in a regular way while indexing and searching from ruby hash-parameters. 
 
 Were you to query a Sunspot-indexed record using a lower-level library like RSolr, you might see:
-@rsolr.select(:q=>"*:*")['response']['docs'].first.keys
-=> ["updated_at_ds", "highest_score_is", "title_texts", "id"]
+```ruby
+rsolr.select(:q=>"*:*")['response']['docs'].first.keys
+# => ["updated_at_ds", "highest_score_is", "title_texts", "id"]
+```
 
-NOTES:
+
+*NOTES:*
 - id is magic... solr needs
 - do not change primary key field
 
-HOW TO:
+*HOW TO:*
 - allowing OPTION of non-dynamic indexing by indexing through request_handlers in solrconfig.xml
