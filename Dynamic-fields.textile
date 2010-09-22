@@ -1,4 +1,5 @@
-h1. Overview
+h2. Overview
+
 from the documentation: [[http://outoftime.github.com/sunspot/docs/classes/Sunspot.html#M000001]]
 
 *Let's take this problem :* "We have a category named 'Fruit' with values of 'Banana', 'Apple', 'Orange', and 'Grape'. 
@@ -35,10 +36,10 @@ rsolr.select(:q=>"*:*")['response']['docs'].first.keys
 ```
 
 
-h1.Notes
+h2. Notes
 - you can't define a @dynamic_text@ field. Hence, it is not possible to do a fulltext search on dynamic fields.
 - id is magic... solr needs
 - do not change primary key field
 
-h1.How to
+h2. How to
 - allowing OPTION of non-dynamic indexing by indexing through request_handlers in solrconfig.xml
