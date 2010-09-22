@@ -37,9 +37,11 @@ rsolr.select(:q=>"*:*")['response']['docs'].first.keys
 
 
 h2. Notes
-- you can't define a @dynamic_text@ field. Hence, it is not possible to do a fulltext search on dynamic fields.
-- id is magic... solr needs
-- do not change primary key field
+
+* you can't define a @dynamic_text@ field. Hence, it is not possible to do a fulltext search on dynamic fields.
+* id is magic... solr needs
+* do not change primary key field
 
 h2. How to
-- allowing OPTION of non-dynamic indexing by indexing through request_handlers in solrconfig.xml
+
+* allowing OPTION of non-dynamic indexing by indexing through request_handlers in solrconfig.xml
