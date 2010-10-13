@@ -28,7 +28,7 @@ Update your bundle:
 
 Then generate the <code>config/sunspot.yml</code>:
 
-<pre><code>rails g sunspot</code></pre>
+<pre><code>rails g sunspot_rails:install</code></pre>
 
 And you're done.
 
