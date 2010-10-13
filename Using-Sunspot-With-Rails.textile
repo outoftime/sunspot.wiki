@@ -1,13 +1,1 @@
-h2. For Rails 3
-
-In bundler add the following line (no longer need lib or require)
-<pre><code>gem "sunspot_rails", ">= 1.2.rc3"</code></pre>
-
-In your terminal run:
-<pre><code>
-bundle install
-rails generate sunspot_rails:install
-rake sunspot:solr:start
-rake sunspot:reindex
-</code></pre>
-
+See [[Adding Sunspot search to Rails in 5 minutes or less]]
