@@ -1,1 +1,0 @@
-See [[Adding Sunspot search to Rails in 5 minutes or less]]
