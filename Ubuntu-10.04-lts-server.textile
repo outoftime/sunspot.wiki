@@ -178,10 +178,10 @@ $ sudo /opt/tomcat6/bin/catalina.sh run
 h4. Bonus:
 Sample Monit config file:
 <pre><code>
-check process solr_sequoia_staging with pidfile /opt/tomcat6/bin/tomcat6.pid
+check process solr with pidfile /opt/tomcat6/bin/tomcat6.pid
   start program = "/etc/init.d/tomcat6 start"
   stop program = "/etc/init.d/tomcat6 stop"
-  if failed host sequoia-solr-staging.bostonlogic.com port 8080 protocol http
+  if failed host solr.domain.com port 8080 protocol http
     and request "/solr" then restart
   if totalmem is greater than 768 MB for 5 cycles then restart
 </code></pre>
