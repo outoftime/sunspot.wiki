@@ -2,6 +2,8 @@ h1. Ubuntu 10.04 Tomcat6 and Solr 1.4 Installation Steps:
 
 Note:  I am NOT a sys admin nor am I a *NIX superuser however, these setup steps seem to be working well to get Solr 1.4 and Tomcat 6 up an running for a sunpot / sunspot_rails project
 
+h2.  Installing Solr and Tomcat 6 for working with sunspot / sunspot_rails
+
 1.  Install the Java JRE and Ant
 <pre><code>$ sudo apt-get install openjdk-6-jdk ant</code></pre>
 
