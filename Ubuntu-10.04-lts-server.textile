@@ -3,7 +3,7 @@ h1. Ubuntu 10.04 Tomcat6 and Solr 1.4 Installation Steps:
 Note:  I am NOT a sys admin nor am I a *NIX superuser however, these setup steps seem to be working well to get Solr 1.4 and Tomcat 6 up an running for a sunpot / sunspot_rails project
 
 1.  Install the Java JRE and Ant
-<code>$ sudo apt-get install openjdk-6-jdk ant</code>
+<pre><code>$ sudo apt-get install openjdk-6-jdk ant</code></pre>
 
 2. Create a solr user
 <pre><code>$ sudo useradd solr</code></pre>
@@ -33,8 +33,8 @@ Note:  I am NOT a sys admin nor am I a *NIX superuser however, these setup steps
     
 <pre><code>
 <role rolename="manager"/>
-    <role rolename="admin"/>
-    <user username="tomcat" password="tomcat" roles="manager,admin"/></code></pre>
+  <role rolename="admin"/>
+  <user username="tomcat" password="tomcat" roles="manager,admin"/></code></pre>
     * choose a more secure password for the tomcat user
 
 10. Test Tomcat works with the following:
@@ -157,37 +157,29 @@ Note:  I am NOT a sys admin nor am I a *NIX superuser however, these setup steps
 
 h3. Notes on trouble shooting:
 
-If your solr is kicking an error, stop tomcat, start it with the catalina server and try it, 
+If your solr is kicking an error, stop tomcat, start it with the catalina server and try it.
 If that works, stop the catalina server and try running your tomcat service again
 
-<pre>
-<code>
+<pre><code>
 $ sudo /etc/init.d/tomcat6 stop
 $ sudo /opt/tomcat6/bin/catalina.sh run
-</code>
-</pre
-  - check the solr admin
-  - ctrl+c to stop catalnina
+</code></pre>
+    * check the solr admin
+    * ctrl+c to stop catalnina
   
-<pre>
-<code>
-$ sudo /etc/init.d/tomcat6 start
-</code>
-</pre  
-  - check the solr admin again - should be working
-      
-(I have no idea what this fixes but it did the trick for me,)
+<pre><code>$ sudo /etc/init.d/tomcat6 start</code></pre>
+    * check the solr admin again - should be working
+
+(I have no idea what this fixes but it did the trick for me)
 
 
-Bonus:
+h4. Bonus:
 Sample Monit config file:
-<pre>
-<code>
+<pre><code>
 check process solr_sequoia_staging with pidfile /opt/tomcat6/bin/tomcat6.pid
   start program = "/etc/init.d/tomcat6 start"
   stop program = "/etc/init.d/tomcat6 stop"
   if failed host sequoia-solr-staging.bostonlogic.com port 8080 protocol http
     and request "/solr" then restart
   if totalmem is greater than 768 MB for 5 cycles then restart
-</code>
-</pre
+</code></pre>
