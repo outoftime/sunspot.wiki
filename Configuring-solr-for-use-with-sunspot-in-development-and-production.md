@@ -5,3 +5,10 @@ Recommended Guideline for configuring Solr with a Tomcat server: [[http://wiki.a
 ## OS Specific Setup Guides
 
 [[Ubuntu 10.04 LTS Server]]
+
+## Chef Recipes
+
+ - For installing Solr with Jetty on Ubuntu use these:
+   - [java](http://cookbooks.opscode.com/cookbooks/java)
+   - [jetty](http://github.com/theoooo/chef-jetty)
+   - [solr](http://github.com/theoooo/chef-solr)
