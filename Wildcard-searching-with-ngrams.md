@@ -25,7 +25,7 @@ The filter you should add is the EdgeNGramFilterFactory - like this:
 </fieldType>
 ```
 
-You can read a complete explanation of EdgeNGramFilterFactory here. Basically it takes every token and breaks it down into multiple tokens called "n-grams". In the above configuration "sunspot" is broken down into "su", "sun", "suns", "sunsp", "sunspo", "sunspot".
+You can read a complete explanation of EdgeNGramFilterFactory [[here|http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters#solr.EdgeNGramFilterFactory]]. Basically it takes every token and breaks it down into multiple tokens called "n-grams". In the above configuration "sunspot" is broken down into "su", "sun", "suns", "sunsp", "sunspo", "sunspot".
 
 This means that if your search term is "sun", then a document containing "sunspot" will be matched, since this word has also generated the token "sun".
 
