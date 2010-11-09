@@ -28,4 +28,4 @@ Finally, to configure a text field in Sunspot to index into your newly created d
 
 Now when you perform fulltext searches, user-entered keywords will match any prefix of indexed text, rather than requiring the full word to be entered. To match arbitrary substrings instead, replace `EdgeNGramFilterFactory` with `NGramFilterFactory`.
 
-For more information, see the Solr wiki: http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters#solr.EdgeNGramFilterFactory
+For more information, see the Solr wiki: [[http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters#solr.EdgeNGramFilterFactory]]
