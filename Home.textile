@@ -18,3 +18,4 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 # [[Configuring Solr for use with Sunspot in development and production]]
 # [[Indexing rich text documents (Solr Cell)]]
 # [[Matching substrings in fulltext search]]
+# [[Wildcard searching with NGrams]]
