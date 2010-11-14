@@ -28,6 +28,12 @@ If "WillPaginate":http://wiki.github.com/mislav/will_paginate has been loaded, S
   <%= will_paginate(@search.hits) %>
 </div></code></pre>
 
+You need to submit the page parameter to the search like this:
+<pre><code>Sunspot.search(Post) do
+  paginate(:page => params[:page]
+end
+</code></pre>
+
 h2. Working with hit metadata
 
 Beyond the actual result instances, Solr provides a few other pieces of information with search hits. If the setup for the class of the result has stored fields, Solr will return the stored field values. And if the search being performed includes a keyword component, Solr will return a relevance score. The below example uses the @#each_hit_with_result@ method, a convenience iterator which yields each Hit object with its result model (in this case, let's say we searched for Post instances):
