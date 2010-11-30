@@ -30,7 +30,7 @@ If "WillPaginate":http://wiki.github.com/mislav/will_paginate has been loaded, S
 
 You need to submit the page parameter to the search like this:
 <pre><code>Sunspot.search(Post) do
-  paginate(:page => params[:page]
+  paginate(:page => params[:page])
 end
 </code></pre>
 
