@@ -1,3 +1,5 @@
+FYI this isn't working, for me or another user on the mailing list.   Suggestions welcome!  --Inspire22
+
 By default, Solr breaks fulltext into tokens, each of which is a full word. Using a reverse index, fulltext search tokenizes the query input and matches query tokens to indexed tokens. This works well for standard fulltext applications, but doesn't lend itself well to prefix or substring matching.
 
 The best way to perform prefix/substring matching is to use the NGramFilter (substring) or EdgeNGramFilter (prefix) filters in Solr. While Sunspot does not currently have explicit support for these filters, with a few modifications to your schema.xml file, you can easily make them available to Sunspot search. First, add a new type to your schema:
