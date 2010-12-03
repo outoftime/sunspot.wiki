@@ -2,7 +2,7 @@ In order for objects to be indexed and searched using Sunspot, their class must 
 
 <pre><code>Sunspot.setup(Post) do
   text :title, :boost => 2.0
-  text :body
+  text :body, :stored => true
   text :author_names do
     authors.map { |author| author.full_name }
   end
