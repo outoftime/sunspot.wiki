@@ -78,7 +78,7 @@ Our <code>@search</code> variable is assigned an object of class <code>Sunspot::
     .result
       %h2= h post.title
       %h6== (#{h hit.score})
-      %p= h truncate(post.body, 100)
+      %p= h truncate(post.body, :length => 100)
 .pagination
   = will_paginate(@search.results)</code></pre>
 
