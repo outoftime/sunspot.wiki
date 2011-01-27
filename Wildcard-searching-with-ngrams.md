@@ -30,3 +30,5 @@ You can read a complete explanation of EdgeNGramFilterFactory [[here|http://wiki
 This means that if your search term is "sun", then a document containing "sunspot" will be matched, since this word has also generated the token "sun".
 
 Remember to restart the solr-server and reindex after applying this filter.
+
+_2011-01-27: This first post in this discussion should be noted: https://groups.google.com/d/topic/ruby-sunspot/9yTr00NCbxc/discussion_
