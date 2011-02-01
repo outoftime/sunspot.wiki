@@ -27,7 +27,7 @@ end
 </code>
 </pre>
 
-h3. Chaging default pagination
+h3. Changing default pagination
 
 The default number of results to return per page (if no pagination is specified for a particular search) can be changed using the configuration API:
 
