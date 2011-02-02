@@ -2,13 +2,19 @@ h2. Installation (Rails 2)
 
 First, you'll need to install <code>Sunspot::Rails</code>, which integrates Sunspot search seamlessly into your Rails app. This will install <code>Sunspot</code> and <code>RSolr</code> as dependencies.
 
+Simply add the following to your <code>Gemfile</code>:
+
+<pre><code>gem 'sunspot_rails'</code></pre>
+
+Or, if you're using <code>config.gem</code> in a Rails 2.3 application, first install the gem:
+
 <pre><code>$ sudo gem install sunspot_rails</code></pre>
 
-Add it to your <code>config/environment.rb</code>:
+Then it to your <code>config/environment.rb</code>:
 
 <pre><code>config.gem 'sunspot_rails', :lib => 'sunspot/rails'</code></pre>
 
-Run the generator to create the <code>config/sunspot.yml</code> file:
+Next, run the generator to create the <code>config/sunspot.yml</code> file:
 
 <pre><code>$ script/generate sunspot</code></pre>
 
