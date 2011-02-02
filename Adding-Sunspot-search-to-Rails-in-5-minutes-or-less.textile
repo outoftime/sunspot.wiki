@@ -14,7 +14,7 @@ Then generate the <code>config/sunspot.yml</code>:
 
 And you're done.
 
-h2. Installation (Rails 2)
+h2. Installation (Rails 2.3)
 
 First, you'll need to install <code>Sunspot::Rails</code>, which integrates Sunspot search seamlessly into your Rails app. This will install <code>Sunspot</code> and <code>RSolr</code> as dependencies.
 
