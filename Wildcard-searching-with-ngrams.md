@@ -34,7 +34,7 @@ You can read a complete explanation of EdgeNGramFilterFactory [[here|http://wiki
 
 One can also use NGramFilterFactory for substring search instead just pre-/postfix search.
 
-    <filter class="solr.EdgeNGramFilterFactory" minGramSize="2" maxGramSize="15"/>
+    <filter class="solr.NGramFilterFactory" minGramSize="2" maxGramSize="15"/>
 
 This means that if your search term is "sun", then a document containing "sunspot" will be matched, since this word has also generated the token "sun".
 
