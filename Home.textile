@@ -19,3 +19,4 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 # [[Indexing rich text documents (Solr Cell)]]
 # [[Matching substrings in fulltext search]]
 # [[Wildcard searching with NGrams]]
+# [[Sunspot addons (3rd party libraries that extend Sunspot and Sunspot::Rails)]]
