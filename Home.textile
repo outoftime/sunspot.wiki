@@ -12,7 +12,7 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 # [[Ordering and pagination]]
 # [[Drilling down with facets]]
 # [[Dynamic fields]]
-# [[Adding Sunspot search to Rails in 5 minutes or less]]
+# [[Advanced Fulltext Search Configuration]]
 # [[Building queries by hand]]
 # [[Working with adapters]]
 # [[Configuring Solr for use with Sunspot in development and production]]
