@@ -7,3 +7,4 @@
 * [Sunspot Matchers](https://github.com/pivotal/sunspot_matchers) - RSpec matchers for testing Sunspot searches.
 * [Sunspot Mongoid](https://github.com/jugyo/sunspot_mongoid) - A Sunspot wrapper for Mongoid.
 * [Websolr Sunspot Rails](https://github.com/onemorecloud/websolr-sunspot_rails) - Integrating Websolr and Ruby on Rails using Sunspot::Rails.
+* [Sunspot Plus](https://github.com/playgood/sunspot_plus) - DelayedJob adapter and case insensitive sort additions to the index and search DSL.
