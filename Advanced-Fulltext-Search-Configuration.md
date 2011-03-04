@@ -65,4 +65,6 @@ Now let's add support for Porter stemming, which will allow Solr to match differ
       </analyzer>
     </fieldType>
 
+**Note that you will need to restart Solr and re-index your data after making changes like this.**
+
 Synonyms and stemming are two of the most common modifications you might want to make to your fulltext configuration, but there are many other options built in to Solr. Check out the [Solr Wiki](http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters) for the full range of possibilities.
