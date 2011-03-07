@@ -26,8 +26,6 @@ h2. Configuration
 
 Sunspot is configured using the @Sunspot.config@ object. The following options are available:
 
-<dt>@Sunspot.config.http_client@</dt>
-<dd>Which HTTP library to use to connect to Solr. The default is @:net_http@, which indicates the use of the standard library's Net::HTTP library. The other option is @:curb@, which uses Ruby LibCURL bindings, and is much faster.</dd>
 <dt>@Sunspot.config.solr.url@</dt>
 <dd>The URL at which to connect to Solr. The default is @http://127.0.0.1:8983/solr@
 <dt>@Sunspot.config.pagination.default_per_page@</dt>
