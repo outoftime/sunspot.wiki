@@ -2,7 +2,7 @@ h2. Installation (Rails 3)
 
 Starting with version 1.2, Sunspot::Rails is fully compatible with Rails 3. In fact, it's even easier to install in Rails 3 than it is in Rails 2. First, add it to your <code>Gemfile</code>:
 
-<pre><code>gem 'sunspot_rails', '1.2'</code></pre>
+<pre><code>gem 'sunspot_rails', '1.2.1'</code></pre>
 
 Update your bundle:
 
