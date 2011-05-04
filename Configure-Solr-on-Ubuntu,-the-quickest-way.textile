@@ -1,0 +1,63 @@
+h1. Ubuntu 10.04 Tomcat6 and Solr 1.4 Installation Steps:
+
+Note:  I used the wiki page [[Ubuntu-10.04-lts-server]] as basis of this tutorial.
+
+h2.  Installing Solr and Tomcat 6 for working with sunspot / sunspot_rails
+
+1.  Install the Java JRE
+
+first of all, because tomcat and solr are Java based software we need the Java environment
+<pre><code>$ sudo apt-get install openjdk-6-jdk</code></pre>
+Note : Working on Amazon EC2 instance, I had to upgrade temporarly my "micro" instance to "medium", because of special memory needs during installation.
+
+2. Install Tomcat & Solr
+for ubuntu 10.4, there an uniq packet to install both tomcat & solr integration.
+<pre><code>$ sudo apt-get install solr-tomcat</code></pre>
+
+2 bis. Optionaly install tomcat management utilities
+<pre><code>$ sudo apt-get install tomcat6-admin</code></pre>
+Once installed, you'll have to grant some user
+<pre><code>$ sudo nano /etc/tomcat6/tomcat-users.xml</code></pre>    
+and paste these lines (change user and password as you whish)
+<pre><code><role rolename="manager"/>
+<role rolename="admin"/>
+<user username="tomcat" password="tomcat" roles="manager,admin"/></code></pre>
+
+3. Quick test
+Start tomcat server (or restart it)
+<pre><code>$ sudo service tomcat6 start</code></pre>
+Reach it trough http : <code>http://localhost:8080/</code>
+it should say : It works !
+
+if you installed the management package, take a look at : <code>http://localhost:8080/manager/html</code> and <code>http://localhost:8080/host-manager/html</code>
+
+And check if Solr is running by reaching <code>http://localhost:8080/solr/</code>
+if it is ok, take a look to the "Solr Admin" section.
+
+5. Configure Solr context
+Solr is a JAVA software, and when we start the server it create an instance of Solr, which take place in a home directory and get an single uri to access it. let's configure them.
+In the Solr web admin interface you could check on the third line the default home directory <code>SolrHome=/something/solr/</code>
+let's edit the config file :
+<pre><code>$ sudo nano /var/lib/tomcat6/conf/Catalina/localhost/solr.xml</code></pre>
+and change the fragment below :
+<pre><code><Environment name="solr/home" ..... value="/my-directory/solr" ....></code></pre>
+if you want to change the uri of Solr rename the previous file to : <code>/var/lib/tomcat6/conf/Catalina/localhost/my-solr-uri.xml</code>
+if you want several instances of Solr on the same server, create a new copy of the previous file (but change the home directory)
+<code>/var/lib/tomcat6/conf/Catalina/localhost/my-solr-uri1.xml</code>
+<code>/var/lib/tomcat6/conf/Catalina/localhost/my-solr-uri2.xml</code>
+will give you tow solr indexes (if you change the solr home in the second file) on tow differents uri
+
+6. Create and set the right Solr home
+We said tomcat to point to an unexisting folder,let's create it.
+<pre><code>$ cp -pr /usr/share/solr/ /my-directory/</code></pre>
+options are : r = recursive copy, p = preserve (ownership specialy)
+
+The directory you copied look a bit like our solr/ folder in our app. let's copy our application configuration file <code>conf/solrconfig.xml</code> in it.
+7. 
+8. 
+9. 
+10. 
+11. 
+12. 
+
+http://wiki.apache.org/solr/SolrTomcat
