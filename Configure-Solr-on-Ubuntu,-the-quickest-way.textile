@@ -1,4 +1,4 @@
-h1. Ubuntu 10.04 Tomcat6 and Solr 1.4 Installation Steps:
+h1. Install & Configure Solr on Ubuntu, the quickest way
 
 Note:  I used the wiki page [[Ubuntu-10.04-lts-server]] as basis of this tutorial.
 
@@ -60,4 +60,4 @@ The directory you copied look a bit like our solr/ folder in our app. let's copy
 11. 
 12. 
 
-http://wiki.apache.org/solr/SolrTomcat
+More infos on :[[http://wiki.apache.org/solr/SolrTomcat]]
