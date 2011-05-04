@@ -24,7 +24,13 @@ Ok it is done !
 * Solr server responds at <code>http://localhost:8080/solr</code>
 * and the config & index will be stored at : <code>/usr/share/solr/</code>
 
-If like me your not totaly happy with it follow the next steps to customize the "truc-bidule".
+In order to use it with Sunspot you'll have to copy <code>conf/schema.xml</code> & <code>conf/solrconfig.xml</code> from your application to <code>/usr/share/solr/</code>.
+But, indeed, you should read the tutorial further to understand why you should'nt use Solr directly.
+
+For now your data are stored in a folder of your system not dedicated to a specific user or application.
+It is quite common to read that a public server should use a dedicated user account with constraint privileges. (internet is full of it)
+
+If like me your not totaly happy with it, follow the next steps to customize the whole thing. I won't explain you how to start Tomcat as another user (Google it), but how to choose your Solr home directory
 
 h3.  Install tomcat management utilities (not required)
 
@@ -72,6 +78,8 @@ h4.  The home directory
 We said to tomcat to point to an unexisting folder, let's create it by copying the default solr folder.
 <pre><code>$ sudo cp -prL /usr/share/solr/ /my-directory/</code></pre>
 copy options are : r = recursive, p = preserve (ownership, timespamps...), L= copy symlink as real folders & files
+If you have a specific user running tomcat :
+<pre><code>sudo chown -R tomcat:tomcat /my-directory</code></pre>
 
 The directory you just copied look a bit like our solr/ folder in our app. let's copy our application configuration files (beware of preserving the R&W access, do a copy/paste of the content if you are not sure) <code>conf/schema.xml</code> & <code>conf/solrconfig.xml</code> in it.
 Note : when I copy <code>conf/solrconfig.xml</code> to the new Solr instance it fails to start. But I successfuly use the default file.
