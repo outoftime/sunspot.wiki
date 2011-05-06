@@ -4,7 +4,8 @@ Recommended Guideline for configuring Solr with a Tomcat server: [[http://wiki.a
 
 ## OS Specific Setup Guides
 
-[[Ubuntu 10.04 LTS Server]]
+* [[Ubuntu 10.04 LTS Server]]
+* [[Configure Solr on Ubuntu, the quickest way]]
 
 ## Chef Recipes
 
