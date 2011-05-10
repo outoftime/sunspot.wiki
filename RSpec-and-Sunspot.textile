@@ -28,7 +28,7 @@ h2. Running Sunspot during testing
 
 It's also possible to start up a Solr instance for tests. This is what I came up with for v1.1.0 and Rails v2.3.8 (adapted from [[this blog post|http://blog.trydionel.com/2010/02/06/testing-sunspot-with-cucumber/]] and [[this one|http://opensoul.org/blog/archives/2010/04/07/cucumber-and-sunspot/]]):
 
-You may want to add the following helper in under `spec/support/`
+You may want to add the following helper in under <code>spec/support/</code>
 
 <pre>
 $original_sunspot_session = Sunspot.session
@@ -56,7 +56,7 @@ module SolrSpecHelper
 end
 </pre>
 
-Now, if you want to actually test the sunspot behavior rather than stubbing it, you should be able to call `solr_setup` before all your rspec examples for a given specific file:
+Now, if you want to actually test the sunspot behavior rather than stubbing it, you should be able to call <code>solr_setup</code> before all your rspec examples for a given specific file:
 
 <pre>
 require 'spec_helper'
