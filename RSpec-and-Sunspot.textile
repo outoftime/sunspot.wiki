@@ -26,14 +26,58 @@ Note that if you're using will_paginate, your code may break, because Sunspot.se
 
 h2. Running Sunspot during testing
 
-It's also possible to start up a Solr instance for tests. This is what I came up with for v1.1.0 and Rails v2.3.8 (adapted from [[this blog post|http://blog.trydionel.com/2010/02/06/testing-sunspot-with-cucumber/]]):
+It's also possible to start up a Solr instance for tests. This is what I came up with for v1.1.0 and Rails v2.3.8 (adapted from [[this blog post|http://blog.trydionel.com/2010/02/06/testing-sunspot-with-cucumber/]] and [[this one|http://opensoul.org/blog/archives/2010/04/07/cucumber-and-sunspot/]]):
+
+You may want to add the following helper in under `spec/support/`
 
 <pre>
-pid = fork { Sunspot::Rails::Server.new.run }
-sleep 5 # allow some time for the instance to spin up
+$original_sunspot_session = Sunspot.session
+Sunspot.session = Sunspot::Rails::StubSessionProxy.new($original_sunspot_session)
 
-at_exit do
-  `ps ax|egrep "solr.*test"|grep -v grep|awk '{print $1}'|xargs kill`
+module SolrSpecHelper
+
+  def solr_setup
+    unless $sunspot
+      $sunspot = Sunspot::Rails::Server.new
+
+      pid = fork do
+        STDERR.reopen('/dev/null')
+        STDOUT.reopen('/dev/null')
+        $sunspot.run
+      end
+      # shut down the Solr server
+      at_exit { Process.kill('TERM', pid) }
+      # wait for solr to start
+      sleep 5
+    end
+
+    Sunspot.session = $original_sunspot_session
+  end
+end
+</pre>
+
+Now, if you want to actually test the sunspot behavior rather than stubbing it, you should be able to call `solr_setup` before all your rspec examples for a given specific file:
+
+<pre>
+require 'spec_helper'
+
+
+describe YourModel do
+  include SolrSpecHelper
+
+  before(:all) do
+    solr_setup
+  end
+
+  after(:all) do
+    YourModel.remove_all_from_index!
+  end
+
+  describe "something" do
+    it "should so somenthing" do
+      #...
+    end
+  end
 end
 </pre>
 
