@@ -8,19 +8,33 @@ The purpose of this document is to provide a framework for the development of Su
 
 Just add Sunspot to your `Gemfile`:
 
-    gem 'sunspot'
-
+```ruby
+gem 'sunspot'
+# Install the optional packaged Solr server (recommended for development):
+group :test, :development do
+  gem 'sunspot_solr'
+end
+```
 #### Rails 2 ####
 
-Install the gem:
+Install the gem from your shell:
 
-    $ sudo gem install sunspot
+```bash
+sudo gem install sunspot
+# To install the optional packaged Solr server (recommended for development):
+sudo gem install sunspot_solr
+```
 
 Then add the dependency to your `environment.rb`:
 
     config.gem 'sunspot'
 
-_**Note**: The `sunspot-rails` gem no longer needs to be installed. As of version 2.0, Sunspot will automatically include Rails integration if you load it in a Rails environment; it still works fine in a non-Rails environment as well._
+And if you installed the sunspot_solr gem, in your project's `config/development.rb` and `config/test.rb`,
+add the following gem dependency:
+
+    config.gem 'sunspot_solr'
+
+_**Note**: The `sunspot_rails` gem no longer needs to be installed. As of version 2.0, Sunspot will automatically include Rails integration if you load it in a Rails environment; it still works fine in a non-Rails environment as well._
 
 ## Configuration and running ##
 
@@ -49,7 +63,9 @@ The files in the `solr/conf` directory are used directly by the bundled Solr ins
 
 To start Solr in your development environment, simply run:
 
-    $ sunspot solr start
+```bash
+$ sunspot solr start # sunspot_solr gem must be installed
+```
 
 If you run this from the root of a Rails project, Sunspot will detect that and use your `config/sunspot.yml` if it's present.
 
