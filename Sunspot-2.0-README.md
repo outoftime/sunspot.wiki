@@ -30,7 +30,7 @@ sudo gem install sunspot_solr
 Then add the dependency to your `environment.rb`:
 
 ```ruby
-    config.gem 'sunspot'
+config.gem 'sunspot'
 ```
 
 _**Note**: The `sunspot_rails` gem no longer needs to be installed. As of version 2.0, Sunspot will automatically include Rails integration if you load it in a Rails environment; it still works fine in a non-Rails environment as well._
@@ -40,7 +40,7 @@ _**Note**: The `sunspot_rails` gem no longer needs to be installed. As of versio
 Sunspot can be run without any explicit configuration, but if you're using Rails, the easiest way to maintain a consistent configuration across your team is to use the built-in generator to add configurations to your project:
 
 ```bash
-    script/rails generate sunspot
+script/rails generate sunspot
 ```
 
 This will create the following new files in the current directory:
@@ -52,14 +52,14 @@ This will create the following new files in the current directory:
 
 The `sunspot.yml` file is used for application-level configuration of Sunspot. This includes a URL at which Sunspot can access Solr; if the hostname of this URL is `localhost` or `127.0.0.1`, the `sunspot-solr` executable will also use the configuration you've specified to start up the bundled Solr instance. An example `sunspot.yml` might look like this:
 
-```yaml
-    production:
-      solr: http://solr.my-host.com/solr
-    development:
-      solr:
-        url: http://localhost:8982/solr
-        max_memory: 1024M
-        # TK more configuration options here
+```yml
+production:
+  solr: http://solr.my-host.com/solr
+development:
+  solr:
+    url: http://localhost:8982/solr
+    max_memory: 1024M
+    # TK more configuration options here
 ```
 
 The files in the `solr/conf` directory are used directly by the bundled Solr instance when you run it locally. You probably won't need to change it, but if you need advanced customization of Solr's behavior, these files are where you can do that. The `solr/data` directory contains your actual Solr index on disk, and is thus excluded from Git for you.
@@ -83,14 +83,14 @@ Configuring a model class for search primarily consists of defining which fields
 The examples in this README all assume we're building a straightforward blogging platform. Let's start with a simple configuration for our `Post` model.
 
 ```ruby
-    class Post < ActiveRecord::Base
-      include Sunspot::Searchable
+class Post < ActiveRecord::Base
+  include Sunspot::Searchable
 
-      searchable do
-        fulltext :body
-        integer :blog_id
-      end
-    end
+  searchable do
+    fulltext :body
+    integer :blog_id
+  end
+end
 ```
 
 The `searchable` block is where all Sunspot configuration is performed. Here we have three fields: the `title` and `body` fulltext fields, and the `blog_id` integer field. These fields exemplify the two basic field types in Sunspot: **fulltext fields** and **attribute fields**.
@@ -104,9 +104,9 @@ Attribute fields, on the other hand, are scalar data, and are indexed as-is with
 The above example uses the simplest method of populating fields; Sunspot will simply call the method named by the field, and index the return value if it's non-nil. If you wish to give the field a different name from the method that populates it, use the `:using` option:
 
 ```ruby
-    searchable do
-      integer :my_blog_id, :using => :blog_id
-    end
+searchable do
+  integer :my_blog_id, :using => :blog_id
+end
 ```
 
 This will populate a `my_blog_id` in Solr using the return value of the `Post#blog_id` method.
@@ -114,9 +114,9 @@ This will populate a `my_blog_id` in Solr using the return value of the `Post#bl
 If you wish to populate a field with data that is not defined by a method on your model class, you can pass a block to the field definition; the block is evaluated in the context of the model instance, and the return value is indexed. For instance, perhaps we wish to index the number of comments on a given post:
 
 ```ruby
-    searchable do
-      integer(:comments_count) { comments.count }
-    end
+searchable do
+  integer(:comments_count) { comments.count }
+end
 ```
 
 ### Reference fields ###
@@ -124,9 +124,9 @@ If you wish to populate a field with data that is not defined by a method on you
 A special type of attribute field is a **reference field**. These are fields that hold references to other persistent objects; they're particularly useful for faceting. For example, instead of our `blog_id` field above, we might simply index `blog` as a reference field:
 
 ```ruby
-    searchable do
-      reference :blog
-    end
+searchable do
+  reference :blog
+end
 ```
 
 Now instead of working with an integer when using this field, we'll be working with actual `Blog` objects.
@@ -161,7 +161,7 @@ The following options are available on all fields:
 ### Full reindexing ###
 
 ```bash
-    $ sunspot reindex
+$ sunspot reindex
 ```
 
 **TK**
@@ -196,10 +196,10 @@ The following options are available on all fields:
 
 ### Scoping results ###
 
-    Post.search do
-      where(:blog_id => 1)
-      where(:comments_count).gt(0)
-    end
+Post.search do
+  where(:blog_id => 1)
+  where(:comments_count).gt(0)
+end
 
 **TK**
 
