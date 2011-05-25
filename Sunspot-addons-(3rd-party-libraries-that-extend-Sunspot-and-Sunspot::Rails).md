@@ -8,3 +8,6 @@
 * [Sunspot Mongoid](https://github.com/jugyo/sunspot_mongoid) - A Sunspot wrapper for Mongoid.
 * [Websolr Sunspot Rails](https://github.com/onemorecloud/websolr-sunspot_rails) - Integrating Websolr and Ruby on Rails using Sunspot::Rails.
 * [Sunspot Plus](https://github.com/playgood/sunspot_plus) - DelayedJob adapter and case insensitive sort additions to the index and search DSL.
+* [sunspot-rails-tester](https://github.com/justinko/sunspot-rails-tester) - Enable/disable Sunspot during testing for real integration tests.
+* [sunspot-rails-http-basic-auth](https://github.com/justinko/sunspot-rails-http-basic-auth) - HTTP Basic Authentication support for Sunspot::Rails.
+* [sunspot-rails-failover](https://github.com/justinko/sunspot-rails-failover) - Master/Slave failover support for Sunspot::Rails.
