@@ -21,10 +21,10 @@ h2.  Installing Solr and Tomcat 6 for working with sunspot / sunspot_rails
 <pre><code>$ sudo wget http://opensource.become.com/apache/tomcat/tomcat-6/v6.0.32/bin/apache-tomcat-6.0.32.tar.gz</code></pre>
 
 6. Unpack tomcat
- <pre><code>$ sudo tar -xzvf apache-tomcat-6.0.29.tar.gz</code></pre>
+ <pre><code>$ sudo tar -xzvf apache-tomcat-6.0.32.tar.gz</code></pre>
 
 7. Rename the tomcat directory
-<pre><code>$ sudo mv apache-tomcat-6.0.29 tomcat6</code></pre>
+<pre><code>$ sudo mv apache-tomcat-6.0.32 tomcat6</code></pre>
 
 8. Recursively set the solr user to own the tomcat6 directory
 <pre><code>$ sudo chown -R solr:solr tomcat6</code></pre>
