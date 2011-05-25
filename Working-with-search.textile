@@ -97,7 +97,7 @@ Here's an example of working with instantiated facet results:
   <h3>Browse by Category</h3>
   <ul class="facet">
     <% for row in @search.facet(:category_ids).rows -%>
-      <li><%= link_to(row.instance.name, url_for(:category_id => row.value)) %> (<%= row.count %>)</li>
+      <li><%= link_to(row.value, url_for(:category_id => row.value)) %> (<%= row.count %>)</li>
     <% end -%>
   </ul>
 </div></code></pre>
