@@ -34,3 +34,14 @@ test:
     port: 8981
     log_level: WARNING
 </code></pre>
+
+## Rake Tasks Respond to Environment
+
+Notice that the above configuration details that the server run on a different port for each environment.  Provide the rake tasks with the correct rails environment on start/stop/run.  E.g.:
+<pre><code>
+RAILS_ENV=test rake sunspot:solr:start
+</code></pre>
+
+## Testing with Rails
+
+You may want to look at the [sunspot-rails-tester gem](https://github.com/justinko/sunspot-rails-tester)
