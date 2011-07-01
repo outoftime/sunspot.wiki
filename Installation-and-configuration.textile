@@ -20,7 +20,7 @@ sunspot-solr start
 </code>
 </pre>
 
-This will store the index data in your operating system's temporary directory - see [[Configuring Solr for use with Sunspot in development and production]] for more options available when when running the packaged Solr instance.
+This will store the index data in your operating system's temporary directory - see [[Configuring Solr for use with Sunspot in development, testing, and production]] for more options available when when running the packaged Solr instance.
 
 h2. Configuration
 
