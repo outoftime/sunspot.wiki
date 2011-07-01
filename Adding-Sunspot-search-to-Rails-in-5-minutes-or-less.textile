@@ -92,14 +92,14 @@ And there you have it -- awesome fulltext search in your Rails app. Now you're u
 
 h2. Common Initial Troubleshooting.
 
-If you see:
-<pre><code> Errno::ECONNREFUSED (Connection refused - connect(2)) </pre></code>
+If you see: <code> Errno::ECONNREFUSED (Connection refused - connect(2)) </code> Then perhaps: 
 
-Then: 
-You may not have started the solr server:
-<pre><code>$ rake sunspot:solr:start</code></pre>
-There may be an error in starting the solr server (such as not having the Java Runtime Environment installed).  do
-<pre><code>$ rake sunspot:solr:run</code></pre>
+You have not started the solr server:
+<code>$ rake sunspot:solr:start</code>
+
+An error occurred in starting the solr server (such as not having the Java Runtime Environment installed).  do
+<code>$ rake sunspot:solr:run</code>
 to run the server in the foreground and check for errors.
-If you come across this error in testing but not production, then perhaps you have not invoked the task with the correct environment:
-<pre><code>$ RAILS_ENV=test rake sunspot:solr:run</code></pre>
+
+If you come across this error in testing but not development, then perhaps you have not invoked the task with the correct environment:
+<code>$ RAILS_ENV=test rake sunspot:solr:run</code>
