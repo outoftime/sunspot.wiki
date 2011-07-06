@@ -27,4 +27,6 @@ To request highlights to be returned with the search, use the @:highlight@ optio
 end
 </code></pre>
 
+Note that for highlighting to work, the desired fields have to be set up with @:stored => true@.
+
 For all possible options, see "the API documentation":http://outoftime.github.com/sunspot/docs/classes/Sunspot/DSL/StandardQuery.html.
