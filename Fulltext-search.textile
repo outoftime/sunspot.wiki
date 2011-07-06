@@ -25,3 +25,15 @@ Sunspot.search(Post) do
 end
 </code>
 </pre>
+
+To request highlights to be returned with the search, use the @:highlight@ option:
+
+<pre>
+<code>
+Sunspot.search(Post) do
+  keywords 'great pizza', :highlight => true
+end
+</code>
+</pre>
+
+For all possible options, see "the API documentation":http://outoftime.github.com/sunspot/docs/classes/Sunspot/DSL/StandardQuery.html.
