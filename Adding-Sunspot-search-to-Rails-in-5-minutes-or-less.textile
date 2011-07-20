@@ -44,7 +44,7 @@ Now it's time to start Solr. Solr is a standalone HTTP server, but Sunspot comes
 
 <pre><code>$ rake sunspot:solr:start</code></pre>
 
-The first time you run this command, it will create a <code>solr/</code> directory in your Rails root. This contains Solr's configuration, as well as the actual data files for the Solr index. You'll probably want to add <code>solr/data</code> to your <code>.gitignore</code>. If you later would like to play with Solr's configuration (e.g., customizing the filter chain for text fields), you'll find the configuration files in <code>solr/conf</code>.
+The first time you run this command, it will create a <code>solr/</code> directory in your Rails root. This contains Solr's configuration, as well as the actual data files for the Solr index. You'll probably want to add <code>solr/data</code> to your <code>.gitignore</code>. If you later would like to play with Solr's configuration (e.g., customizing the filter chain for text fields), you'll find the configuration files in <code>solr/conf</code>.  Browse to "http://localhost:8982/solr/admin/":http://localhost:8982/solr/admin/ to play with Solr.
 
 h2. Model Configuration
 
