@@ -28,7 +28,9 @@ Or, if you're using <code>config.gem</code> statements, first install the gem:
 
 Then it to your <code>config/environment.rb</code>:
 
-<pre><code>config.gem 'sunspot_rails', :lib => 'sunspot/rails'</code></pre>
+<pre><code>config.gem 'sunspot_rails'</code></pre>
+
+Previous versions of the gem needed to require "sunspot/rails" but this was changed in the 1.2 series of the gem.
 
 Next, run the generator to create the <code>config/sunspot.yml</code> file:
 
