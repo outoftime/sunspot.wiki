@@ -71,7 +71,9 @@ h2.  Installing Solr and Tomcat 6 for working with sunspot / sunspot_rails
 <pre><code>$ sudo update-rc.d tomcat6 defaults</code></pre>
 
 18. Download Solr 1.4
-<pre><code>$ sudo wget http://www.ecoficial.com/apachemirror//lucene/solr/1.4.0/apache-solr-1.4.0.tgz</code></pre>
+
+<pre><code>$ sudo wget http://archive.apache.org/dist/lucene/solr/1.4.0/apache-solr-1.4.0.tgz</code></pre>
+<pre><code>$ sudo wget http://www.ecoficial.com/apachemirror//lucene/solr/1.4.0/apache-solr-1.4.0.tgz [Currently 404'ing - use the above]</code></pre>
 
 19. Unpack Solr
 <pre><code>$ sudo tar -xzvf apache-solr-1.4.0.tgz</code></pre>
