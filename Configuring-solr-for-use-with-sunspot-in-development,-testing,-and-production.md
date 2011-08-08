@@ -21,18 +21,21 @@ Recommended Guideline for configuring Solr with a Tomcat server: [[http://wiki.a
     port: 8080 #tomcat defaults to port 8080
     path: '/solr-example'
     log_level: WARNING
+    pid_dir: '/var/run'
 
 development:
   solr:
     hostname: localhost
     port: 8982
     log_level: INFO
+    # pid_dir: defaults to 'app/solr/pids/development'
 
 test:
   solr:
     hostname: localhost
     port: 8981
     log_level: WARNING
+
 </code></pre>
 
 ## Rake Tasks Respond to Environment
