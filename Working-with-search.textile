@@ -2,13 +2,17 @@ h2. Initiating a search
 
 Sunspot searches are initiated with the @Sunspot.search@ method; the arguments are one or more classes to search for, and a block is (optionally) passed to construct the search. In the simplest case, a search for all instances of a class, no block is passed:
 
-<pre><code>search = Sunspot.search(Post)</code></pre>
+```ruby
+search = Sunspot.search(Post)
+```
 
 To search for more than one class at the same time, just pass multiple classes:
 
-<pre><code>search = Sunspot.search(Post, Comment)</code></pre>
+```ruby
+search = Sunspot.search(Post, Comment)
+```
 
-If you're using Sunspot::Rails in a Rails application, you can call the <code>search</code> method directly on your model class:
+If you're using Sunspot::Rails in a Rails application, you can call the `search` method directly on your model class:
 
 <pre><code>search = Post.search</code></pre>
 
@@ -24,21 +28,26 @@ h3. Working with WillPaginate
 
 If "WillPaginate":http://wiki.github.com/mislav/will_paginate has been loaded, Sunspot will automatically integrate the @hits@ and @results@ methods with it. So, in your template, this will work:
 
-<pre><code><div class="pagination">
+```erb
+<div class="pagination">
   <%= will_paginate(@search.hits) %>
-</div></code></pre>
+</div>
+```
 
 You need to submit the page parameter to the search like this:
-<pre><code>Sunspot.search(Post) do
+
+```ruby
+Sunspot.search(Post) do
   paginate(:page => params[:page])
 end
-</code></pre>
+```
 
 h2. Working with hit metadata
 
 Beyond the actual result instances, Solr provides a few other pieces of information with search hits. If the setup for the class of the result has stored fields, Solr will return the stored field values. And if the search being performed includes a keyword component, Solr will return a relevance score. The below example uses the @#each_hit_with_result@ method, a convenience iterator which yields each Hit object with its result model (in this case, let's say we searched for Post instances):
 
-<pre><code><div class="results">
+```erb
+<div class="results">
   <% @search.each_hit_with_result do |hit, post| -%>
     <div class="result">
       <h2><%= hit.stored(:title) %></h2>
@@ -46,7 +55,8 @@ Beyond the actual result instances, Solr provides a few other pieces of informat
       <p><%= h(post.body) %></p>
     </div>
   <% end -%>
-</div></code></pre>
+</div>
+```
 
 Note that when working with Hit objects, the actual object referenced by the Hit is not instantiated unless you call the @result@ method, which then populates all of the Hit objects for the search in a batch. Clearly, stored fields are primarily useful if they contain enough relevant data that you don't need to instantiate the result objects.
 
@@ -58,14 +68,16 @@ Highlight objects expose the @#format@ method, which takes a block that formats 
 
 Here's an example of working with highlighted search results:
 
-<pre><code><ul class="search_results">
+```erb
+<ul class="search_results">
   <% @search.each_hit_with_result do |hit, post| -%>
     <li>
       <h3><%= h(post.title) %></h3>
       <p class="summary"><%= hit.highlight(:body).format { |fragment| content_tag(:em, fragment) } %></p>
     </li>
   <% end -%>
-</ul></code></pre>
+</ul>
+```
 
 In that example, each highlighted keyword is wrapped in an @<em>@ tag.
 
@@ -93,11 +105,13 @@ For fields set up with the @:references@ option, Sunspot will create instantiate
 
 Here's an example of working with instantiated facet results:
 
-<pre><code><div class="facets">
+```erb
+<div class="facets">
   <h3>Browse by Category</h3>
   <ul class="facet">
     <% for row in @search.facet(:category_ids).rows -%>
       <li><%= link_to(row.value, url_for(:category_id => row.value)) %> (<%= row.count %>)</li>
     <% end -%>
   </ul>
-</div></code></pre>
+</div>
+```
