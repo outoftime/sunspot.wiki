@@ -120,7 +120,6 @@ h2.  Installing Solr and Tomcat 6 for working with sunspot / sunspot_rails
 <pre><code>$ sudo pico tomcat6/conf/Catalina/localhost/solr.xml</code></pre>
     * add the following: 
 <pre><code>
-    <?xml version="1.0" encoding="utf-8"?>
     <Context docBase="/opt/solr/example/apache-solr-1.4.0.war" debug="0" crossContext="true">
       <Environment name="solr/home" type="java.lang.String" value="/opt/solr/example" override="true"/>
     </Context>
