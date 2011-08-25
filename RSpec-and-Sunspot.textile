@@ -26,6 +26,12 @@ Note that if you're using will_paginate, your code may break, because Sunspot.se
 
 h2. Running Sunspot during testing
 
+h3. Unit tests should not touch Solr. If you want to test Solr do so in integration tests with something like [[Steak|https://github.com/cavalle/steak]] or [[Cucumber|https://github.com/cucumber/cucumber]].
+
+Check out the [[read me|https://github.com/outoftime/sunspot/blob/master/README.rdoc]] for lots of links to great articles on testing Solr within your application.
+
+h3. If you want to do it anyway, here's how
+
 It's also possible to start up a Solr instance for tests. This is what I came up with for v1.1.0 and Rails v2.3.8 (adapted from [[this blog post|http://blog.trydionel.com/2010/02/06/testing-sunspot-with-cucumber/]] and [[this one|http://opensoul.org/blog/archives/2010/04/07/cucumber-and-sunspot/]]):
 
 You may want to add the following helper under <code>spec/support/</code>
