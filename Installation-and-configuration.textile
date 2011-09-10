@@ -4,7 +4,7 @@ Sunspot is most easily installed using RubyGems:
 
 <pre>
 <code>
-$ sudo gem install sunspot
+gem install sunspot
 </code>
 </pre>
 
@@ -16,6 +16,7 @@ Sunspot comes with a prepackaged instance of Solr, which makes it easy to get st
 
 <pre>
 <code>
+gem install sunspot_solr # not required for Sunspot < 1.3.0
 sunspot-solr start
 </code>
 </pre>
