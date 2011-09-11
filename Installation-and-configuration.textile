@@ -27,7 +27,20 @@ h2. Configuration
 
 Sunspot is configured using the @Sunspot.config@ object. The following options are available:
 
-<dt>@Sunspot.config.solr.url@</dt>
-<dd>The URL at which to connect to Solr. The default is @http://127.0.0.1:8983/solr@
-<dt>@Sunspot.config.pagination.default_per_page@</dt>
-<dd>The number of results to return per page if not specified in the search. The default is 30.</dd>
+<table>
+  <tr>
+    <th>Configuration variable</th>
+    <th>Description</th>
+    <th>Default</th>
+  </tr>
+  <tr>
+    <th>@Sunspot.config.solr.url@</th>
+    <td>The URL at which to connect to Solr</td>
+    <td>@http://127.0.0.1:8983/solr@</td>
+  </tr>
+  <tr>
+    <th>@Sunspot.config.pagination.default_per_page@</th>
+    <td>The number of results to return per page if not specified in the search</td>
+    <td>@30@</td>
+  </tr>
+<table>
