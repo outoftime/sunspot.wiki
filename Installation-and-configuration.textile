@@ -2,11 +2,7 @@ h2. Installation
 
 Sunspot is most easily installed using RubyGems:
 
-<pre>
-<code>
-gem install sunspot
-</code>
-</pre>
+bc. gem install sunspot
 
 If you use an alternate system of package management, you can pull Sunspot from @git://github.com/outoftime/sunspot.git@.
 
@@ -14,12 +10,8 @@ h2. Starting up Solr
 
 Sunspot comes with a prepackaged instance of Solr, which makes it easy to get started in development mode. To start Sunspot's Solr instance, run:
 
-<pre>
-<code>
-gem install sunspot_solr # not required for Sunspot < 1.3.0
+bc. gem install sunspot_solr # not required for Sunspot < 1.3.0
 sunspot-solr start
-</code>
-</pre>
 
 This will store the index data in your operating system's temporary directory - see [[Configuring Solr for use with Sunspot in development, testing, and production]] for more options available when when running the packaged Solr instance.
 
