@@ -29,6 +29,7 @@ development:
     port: 8982
     log_level: INFO
     # pid_dir: defaults to 'app/solr/pids/development'
+    # host: defaults to '0.0.0.0' which binds to every interface
 
 test:
   solr:
