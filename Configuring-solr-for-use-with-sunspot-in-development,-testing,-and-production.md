@@ -30,6 +30,7 @@ development:
     log_level: INFO
     # pid_dir: defaults to 'app/solr/pids/development'
     # bind_address: defaults to '0.0.0.0' which binds to every interface
+  disabled: false # note that this is not indented within `solr`
 
 test:
   solr:
