@@ -12,3 +12,4 @@
 * [sunspot-rails-tester](https://github.com/justinko/sunspot-rails-tester) - Enable/disable Sunspot during testing for real integration tests.
 * [sunspot-rails-http-basic-auth](https://github.com/justinko/sunspot-rails-http-basic-auth) - HTTP Basic Authentication support for Sunspot::Rails.
 * [sunspot-rails-failover](https://github.com/justinko/sunspot-rails-failover) - Master/Slave failover support for Sunspot::Rails.
+* [sunspot-with-kaminari](https://github.com/richardiux/sunspot_with_kaminari) - Kaminari adapter for Sunspot::Rails.
