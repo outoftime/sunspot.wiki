@@ -29,4 +29,4 @@ end
 
 Note that for highlighting to work, the desired fields have to be set up with @:stored => true@.
 
-For all possible options, see "the API documentation":http://outoftime.github.com/sunspot/docs/classes/Sunspot/DSL/StandardQuery.html.
+For all possible options, see "the API documentation":http://sunspot.github.com/sunspot/docs/Sunspot/DSL/StandardQuery.html.
