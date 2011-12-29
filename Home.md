@@ -40,4 +40,5 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 
 [[Searching for special characters with Sunspot, Solr and Tomcat]]
 
+[[Upgrading sunspot_solr Solr Instance]]
 
