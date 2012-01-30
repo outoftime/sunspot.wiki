@@ -1,0 +1,188 @@
+h1. Ubuntu 10.04 Tomcat6 and Solr 1.4 Installation Steps:
+
+Note:  I am NOT a sys admin nor am I a *NIX superuser however, these setup steps seem to be working well to get Solr 1.4 and Tomcat 6 up an running for a sunpot / sunspot_rails project
+
+h2.  Installing Solr and Tomcat 6 for working with sunspot / sunspot_rails
+
+1.  Install the Java JRE and Ant
+<pre><code>$ sudo apt-get install openjdk-6-jdk ant</code></pre>
+
+2. Create a solr user
+<pre><code>$ sudo useradd solr</code></pre>
+
+3. Create a password for the solr user
+<pre><code>$ sudo passwd solr</code></pre>
+    * choose a password
+
+4. Change into the /opt director
+<pre><code>$ cd /opt</code></pre>
+
+5. Download tomcat (at the time v6.0.32)
+<pre><code>$ sudo wget http://opensource.become.com/apache/tomcat/tomcat-6/v6.0.32/bin/apache-tomcat-6.0.32.tar.gz</code></pre>
+
+6. Unpack tomcat
+ <pre><code>$ sudo tar -xzvf apache-tomcat-6.0.32.tar.gz</code></pre>
+
+7. Rename the tomcat directory
+<pre><code>$ sudo mv apache-tomcat-6.0.32 tomcat6</code></pre>
+
+8. Recursively set the solr user to own the tomcat6 directory
+<pre><code>$ sudo chown -R solr:solr tomcat6</code></pre>
+
+9. Edit the tomcat users list
+<pre><code>$ sudo pico tomcat6/conf/tomcat-users.xml</code></pre>
+    * add the following:
+    
+<pre><code>
+<role rolename="manager"/>
+  <role rolename="admin"/>
+  <user username="tomcat" password="tomcat" roles="manager,admin"/></code></pre>
+    * choose a more secure password for the tomcat user
+
+10. Test Tomcat works with the following:
+<pre><code>$ sudo tomcat6/bin/catalina.sh run</code></pre>      
+    * use ctrl+c to stop tomcat
+
+11. Change into the /etc/init.d directory
+<pre><code>$ cd /etc/init.d</code></pre>
+
+12. Download the startup script from:  http://wiki.apache.org/solr/SolrTomcat?action=AttachFile&do=view&target=tomcat6
+    * Note: can't figure out how to get at the file with wget or curl
+
+13. Paste the source into a file in /etc/init.d called tomcat6
+<pre><code>$ sudo pico tomcat6</code></pre>
+    * paste the contents of the file
+    * BE SURE TO change the following line:
+<pre><code>$ export JAVA_HOME=/usr/java/default</code></pre>
+    * TO:
+<pre><code>$ export JAVA_HOME=/usr</code></pre>
+    * To set the JAVA_HOME path correctly
+
+14. Make the file executable
+<pre><code>$ sudo chmod +x tomcat6</code></pre>
+
+15. Start tomcat to make sure the script works
+<pre><code>$ sudo /etc/init.d/tomcat6 start</code></pre>
+
+16. Make sure the stop script works
+<pre><code>$ sudo /etc/init.d/tomcat6 stop</code></pre>
+
+17. Add the service to start on boot
+<pre><code>$ sudo update-rc.d tomcat6 defaults</code></pre>
+
+18. Download Solr 1.4
+
+<pre><code>$ sudo wget http://archive.apache.org/dist/lucene/solr/1.4.0/apache-solr-1.4.0.tgz</code></pre>
+<pre><code>$ sudo wget http://www.ecoficial.com/apachemirror//lucene/solr/1.4.0/apache-solr-1.4.0.tgz [Currently 404'ing - use the above]</code></pre>
+
+19. Unpack Solr
+<pre><code>$ sudo tar -xzvf apache-solr-1.4.0.tgz</code></pre>
+
+20. Move into the apache-solr dir
+<pre><code>$ cd apache-solr-1.4.0</code></pre>
+
+21. Build the .war file under dist
+<pre><code>$ sudo ant dist</code></pre>
+
+22. Build the example solr
+<pre><code>$ sudo ant example</code></pre>
+
+23. Test the solr example: 
+    * move into the example directory
+<pre><code>$ cd example</code></pre>
+    * start the jetty server
+<pre><code>$ java -jar start.jar</code></pre>
+    * visit localhost:8983/solr/admin
+    * stop the jetty server (crtl+c)
+
+24. Change back to the /opt directory
+<pre><code>$ cd /opt</code></pre>
+
+25. Make a solr directory
+<pre><code>$ sudo mkdir solr</code></pre>
+
+26. Change into the new solr directory
+<pre><code>$ cd solr</code></pre>
+
+27. Make a solr index directory
+<pre><code>$ sudo mkdir example</code></pre>
+
+28. Change back to the /opt directory
+<pre><code>$ cd /opt</code></pre>
+
+29. Copy the contents of apache-solr-1.4.0/example project to your new solr/example folder
+<pre><code>$ sudo cp -r apache-solr-1.4.0/example/solr/* solr/example</code></pre>
+
+30. Copy the apache-solr dist war file to you example folder
+<pre><code>$ sudo cp apache-solr-1.4.0/dist/apache-solr-1.4.0.war solr/example/</code></pre>
+
+31. Edit (or create if necessary) the Tomcat solr.xml file:
+<pre><code>$ sudo pico tomcat6/conf/Catalina/localhost/solr.xml</code></pre>
+    * add the following: 
+<pre><code>
+    <Context docBase="/opt/solr/example/apache-solr-1.4.0.war" debug="0" crossContext="true">
+      <Environment name="solr/home" type="java.lang.String" value="/opt/solr/example" override="true"/>
+    </Context>
+</code></pre>
+
+32. Make sure that file is owned by the solr user:
+<pre><code>$ sudo chown solr:solr tomcat6/conf/Catalina/localhost/solr.xml</code></pre>
+
+33. Make a backup copy of the original solrconfig.xml file
+<pre><code>$ sudo mv solr/example/conf/solrconfig.xml solr/example/conf/solfconfig.xml.original.bck</code></pre>
+
+34. Create a new solrconfig.xml with the content from the sunspot gem solrconfig.xml file
+<pre><code>$ sudo pico solr/example/conf/solrconfig.xml</code></pre>
+
+35. Edit the dataDir for the solr/example project
+<pre><code>$ sudo pico solr/example/conf/solrconfig.xml</code></pre>
+    * look for the following line:
+<pre><code><dataDir>${solr.data.dir:./solr/data}</dataDir></code></pre>
+    * change that line to:
+<pre><code><dataDir>${solr.data.dir:/opt/solr/example/data}</dataDir></code></pre>
+
+36. Make a backup copy of the original schema.xml file:
+<pre><code>$ sudo mv solr/example/conf/schema.xml solr/example/conf/schema.xml.original.bck</code></pre>
+
+37. Create a new schema file with the content from the sunspot gem schema.xml file
+<pre><code>$ sudo pico solr/example/conf/schema.xml</code></pre>
+    * past the contents of the file that is generated by sunspot
+
+38. Ensure that the /opt/solr directory is owned by the solr user
+<pre><code>$ sudo chown -R solr:solr solr/</code></pre>
+
+39. Start the tomcat server
+<pre><code>$ sudo /etc/init.d/tomcat6 start</code></pre>
+
+40: Visit your solr admin!
+    * open browser to:  localhost:8080/solr/admin  (or whatever the server's domain may be)
+
+
+h3. Notes on trouble shooting:
+
+If your solr is kicking an error, stop tomcat, start it with the catalina server and try it.
+If that works, stop the catalina server and try running your tomcat service again
+
+<pre><code>
+$ sudo /etc/init.d/tomcat6 stop
+$ sudo /opt/tomcat6/bin/catalina.sh run
+</code></pre>
+    * check the solr admin
+    * ctrl+c to stop catalnina
+  
+<pre><code>$ sudo /etc/init.d/tomcat6 start</code></pre>
+    * check the solr admin again - should be working
+
+(I have no idea what this fixes but it did the trick for me)
+
+
+h4. Bonus:
+Sample Monit config file:
+<pre><code>
+check process solr with pidfile /opt/tomcat6/bin/tomcat6.pid
+  start program = "/etc/init.d/tomcat6 start"
+  stop program = "/etc/init.d/tomcat6 stop"
+  if failed host solr.domain.com port 8080 protocol http
+    and request "/solr" then restart
+  if totalmem is greater than 768 MB for 5 cycles then restart
+</code></pre>
