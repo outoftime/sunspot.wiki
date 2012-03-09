@@ -7,5 +7,6 @@ So we are going to upgrade the Solr instance that comes pre-installed with the s
 * Locate where is installed your sunspot_solr gem. To do it run: "bundle show sunspot_solr"
 * Move to this dir (cd to it) and rename the 'solr' folder to 'solr-original'
 * Copy the examples folder from the Solr distribution you have downloaded into the gem folder "cp solr_path/example **.**"
+* Rename the 'example' folder 'solr'.  "mv example solr" 
 
 That's it, you have upgraded your Solr instance. You can start it: "bundle exec rake sunspot:solr:start" and reindex ""bundle exec rake sunspot:solr:reindex". Go to [http://localhost:8982/solr/admin/registry.jsp](http://localhost:8982/solr/admin/registry.jsp) and verify the version number.
