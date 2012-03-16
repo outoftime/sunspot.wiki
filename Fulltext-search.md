@@ -1,6 +1,6 @@
 ## About fulltext search
 
-Fulltext search in Sunspot uses Solr's "dismax handler":http://wiki.apache.org/solr/DisMaxRequestHandler. The dismax handler is designed for parsing user-entered search phrases, and provides a good balance between functionality and error-proofing. A small subset of the normal boolean query syntax is parsed: in particular, well-matched quotation marks can be used to demarcate phrases, and the + and - operators can be used to require or exclude words respectively. All other Solr boolean syntax is escaped, and non-well-matched quotation marks are ignored. This is fairly consistent with the functionality users are accustomed to with search on the web and elsewhere.
+Fulltext search in Sunspot uses [Solr's dismax handler](http://wiki.apache.org/solr/DisMaxRequestHandler). The dismax handler is designed for parsing user-entered search phrases, and provides a good balance between functionality and error-proofing. A small subset of the normal boolean query syntax is parsed: in particular, well-matched quotation marks can be used to demarcate phrases, and the + and - operators can be used to require or exclude words respectively. All other Solr boolean syntax is escaped, and non-well-matched quotation marks are ignored. This is fairly consistent with the functionality users are accustomed to with search on the web and elsewhere.
 
 ## Using fulltext search
 
