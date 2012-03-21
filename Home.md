@@ -36,7 +36,7 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 
 [[Sunspot addons (3rd party libraries that extend Sunspot and Sunspot::Rails)]]
 
-"How to setup solr and sunspot on a rails production server":http://minhajuddin.com/2011/11/10/how-to-setup-solr-and-sunspot-on-a-rails-production-server/
+[How to setup solr and sunspot on a rails production server](http://minhajuddin.com/2011/11/10/how-to-setup-solr-and-sunspot-on-a-rails-production-server/)
 
 [[Searching for special characters with Sunspot, Solr and Tomcat]]
 
