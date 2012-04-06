@@ -14,3 +14,4 @@
 * [sunspot-rails-http-basic-auth](https://github.com/justinko/sunspot-rails-http-basic-auth) - HTTP Basic Authentication support for Sunspot::Rails.
 * [sunspot-rails-failover](https://github.com/justinko/sunspot-rails-failover) - Master/Slave failover support for Sunspot::Rails.
 * [sunspot-with-kaminari](https://github.com/richardiux/sunspot_with_kaminari) - Kaminari adapter for Sunspot::Rails.
+* [sunspot_submodel_index](https://github.com/swalterd/sunspot_submodel_index) - Add on that ties into ActiveRecord lifecycle events to trigger the indexing of a parent model when a child model is updated or deleted.
