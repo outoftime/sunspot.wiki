@@ -1,6 +1,12 @@
 The NGramFilterFactory and EdgeNGramFilter factory didn't return results with the default maxGramSize=1. Changing it to a higher value did the trick.
 [EdgeNGramFilterFactory description](http://wiki.apache.org/solr/AnalyzersTokenizersTokenFilters#solr.EdgeNGramFilterFactory) --bvajda
 
+  Thanks, bvajda! I took your advice and replaced the suggested EdgeNGramFilterFactory line with
+
+    <filter class="solr.EdgeNGramFilterFactory" minGramSize="2" maxGramSize="10" side="front"/>
+
+  and I'm now getting the results that I expected. --bradcater
+
 FYI this isn't working, for me or another user on the mailing list.   Suggestions welcome!  --Inspire22
 
 For me the setup in [[Wildcard searching with ngrams]] works quite well for substring search even with NGramFilterFactory --medihack
