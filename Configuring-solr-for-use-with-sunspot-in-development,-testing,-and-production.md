@@ -6,6 +6,7 @@ Recommended Guideline for configuring Solr with a Tomcat server: [[http://wiki.a
 
 * [[Ubuntu 10.04 LTS Server]]
 * [[Configure Solr on Ubuntu, the quickest way]]
+* [Ubuntu/Jetty](http://kingstonlabs.blogspot.com/2012/06/installing-solr-36-on-ubuntu-1204.html)
 
 ## Chef Recipes
 
