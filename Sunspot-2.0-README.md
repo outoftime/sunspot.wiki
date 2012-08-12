@@ -139,6 +139,7 @@ Now instead of working with an integer when using this field, we'll be working w
 
 Reference fields can also be passed a block, which is an easy way to index data from associated objects. Again, Sunspot will attempt to infer the field's type from the column type in the associated object.
 
+``` ruby
 class Post < ActiveRecord::Base
   belongs_to :blog
 
@@ -146,6 +147,7 @@ class Post < ActiveRecord::Base
     index :name
   end
 end
+```
 
 ### Trie fields ###
 
@@ -212,10 +214,12 @@ $ sunspot reindex
 
 ### Scoping results ###
 
+``` ruby
 Post.search do
   where(:blog_id => 1)
   where(:comments_count).gt(0)
 end
+```
 
 **TK**
 
