@@ -91,7 +91,7 @@ It could be something like :
   solr:
     hostname: solrserver
     port: 8080 #tomcat defaults to port 8080
-    path: '/solr-prod'
+    path: '/solr-prod' # or '/solr' (ubuntu 12.04)
     log_level: WARNING
 development:
   solr:
