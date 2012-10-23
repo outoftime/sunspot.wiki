@@ -27,6 +27,16 @@ end
 </code>
 </pre>
 
+You can use :page from the params, for eg:
+<pre>
+<code>
+Sunspot.search(Post) do
+  paginate(:page => params[:page] || 1, :per_page => 2)
+end
+</code>
+</pre>
+
+
 h3. Changing default pagination
 
 The default number of results to return per page (if no pagination is specified for a particular search) can be changed using the configuration API:
