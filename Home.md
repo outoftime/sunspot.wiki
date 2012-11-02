@@ -42,3 +42,4 @@ Because of the DSL-heavy nature of Sunspot and the heavy use of inheritance in i
 
 [[Upgrading sunspot_solr Solr Instance]]
 
+[[Working with Solr 4]]
