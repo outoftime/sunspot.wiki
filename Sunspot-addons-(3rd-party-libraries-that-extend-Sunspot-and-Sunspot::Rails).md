@@ -15,3 +15,4 @@
 * [sunspot-rails-failover](https://github.com/justinko/sunspot-rails-failover) - Master/Slave failover support for Sunspot::Rails.
 * [sunspot-with-kaminari](https://github.com/richardiux/sunspot_with_kaminari) - Kaminari adapter for Sunspot::Rails.
 * [sunspot_submodel_index](https://github.com/swalterd/sunspot_submodel_index) - Add on that ties into ActiveRecord lifecycle events to trigger the indexing of a parent model when a child model is updated or deleted.
+* [delayed_sunspot](https://github.com/anthonator/delayed_sunspot) - Adds support for indexing objects asynchronously using Sunspot and Delayed Job.
