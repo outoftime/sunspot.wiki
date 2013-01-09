@@ -292,6 +292,8 @@ This sample file has Real-time indexing enabled, and all other settings are defa
 
 You should consider tuning the Caches Sizes, ramBufferSizeMB, maxBufferedDocs and httpCaching directives.
 
+And of course, update the paths for your installation lib files. in my case:
+"/usr/local/Solr/Home/contrib/extraction/lib" and so on..
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" ?>
