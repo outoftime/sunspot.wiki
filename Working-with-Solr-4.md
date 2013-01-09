@@ -281,8 +281,16 @@ The following is an example schema submitted by @shr3kst3r that should allow Sun
 </schema>
 ```
 
-The solrconfig.xml file from Solr 3 works, but it uses the Legacy index format. If you want to take full advantages of Solr 4 index format and real-time search indexing with soft-auto-commit, then use the following sample file. 
-It has Real-time indexing enabled, and all other settings are default and rather conservative. You should consider changing the Caches Size from 512 to something like 10000
+
+***
+
+## solrconfig.xml
+
+The solrconfig.xml file from Solr 3 works, but it uses the Legacy index format. If you want to take full advantages of Solr 4 index format (LUCENE_40) and real-time search indexing with soft-auto-commit, then use the following sample file. 
+
+This sample file has Real-time indexing enabled, and all other settings are default and rather conservative. 
+
+You should consider tuning the Caches Sizes, ramBufferSizeMB, maxBufferedDocs and httpCaching directives.
 
 
 ```xml
