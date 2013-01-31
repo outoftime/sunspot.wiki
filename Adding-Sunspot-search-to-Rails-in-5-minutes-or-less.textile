@@ -38,6 +38,18 @@ To get the Sunspot rake tasks, you'll need to require the tasks from your app's 
 
 <pre><code>require 'sunspot/rails/tasks'</code></pre>
 
+If you still get
+
+<pre>
+rake sunspot:solr:start
+rake aborted!
+Don't know how to build task 'sunspot:solr:start'
+</pre>
+
+Then you can copy the rake tasks directly into your project.
+
+<pre><code>cp `bundle show sunspot_solr`/lib/sunspot/solr/tasks.rb lib/tasks/sunspot.rake</code></pre>
+
 h2. Starting a local instance of Solr
 
 Now it's time to start Solr. Solr is a standalone HTTP server, but Sunspot comes packaged with a copy of it that's already configured to work with Sunspot; use the rake task to fire it up:
