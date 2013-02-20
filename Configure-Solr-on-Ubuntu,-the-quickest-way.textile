@@ -25,7 +25,7 @@ Ok it is done !
 * and the config & index will be stored at : <code>/usr/share/solr/</code>
 
 In order to use it with Sunspot you'll have to copy <code>conf/schema.xml</code> & <code>conf/solrconfig.xml</code> from your application to <code>/usr/share/solr/</code> or <code>/usr/share/solr/conf</code> (Ubuntu 12.04).
-But, indeed, you should read the tutorial further to understand why you should'nt use Solr directly.
+But, indeed, you should read the tutorial further to understand why you shouldn't use Solr directly.
 
 For now your data are stored in a folder of your system not dedicated to a specific user or application.
 It is quite common to read that a public server should use a dedicated user account with constraint privileges. (internet is full of it)
