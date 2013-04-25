@@ -11,7 +11,8 @@ class MyClass
   searchable do 
     dynamic_integer :custom_category_ids, :multiple => true do 
       custom_categories.inject(Hash.new { |h, k| h[k] = [] }) do |map, custom_category| 
-        map[custom_category.id] << custom_category_values_for(custom_category) 
+        map[custom_category.id] << custom_category_values_for(custom_category)
+        map
       end 
     end 
   end 
