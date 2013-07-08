@@ -35,4 +35,9 @@ Sunspot is configured using the @Sunspot.config@ object. The following options a
     <td>The number of results to return per page if not specified in the search</td>
     <td>@30@</td>
   </tr>
+  <tr>
+    <th>@Sunspot.config.indexing.default_batch_size@</th>
+    <td>The number of records per batch to use when indexing</td>
+    <td>@50@</td>
+  </tr>
 <table>
