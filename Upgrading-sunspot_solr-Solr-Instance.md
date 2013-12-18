@@ -4,7 +4,7 @@ So we are going to upgrade the Solr instance that comes pre-installed with the s
 
 * Stop all (in all your envs) your Solr instances with the rake task ```bundle exec rake sunspot:solr:stop```
 * Download the [the Solr version you want](http://archive.apache.org/dist/lucene/solr/) and unzip it
-* Move to where the sunspot_solr gem is inatalled via ```cd $(bundle show sunspot_solr)```
+* Move to where the sunspot_solr gem is installed via ```cd $(bundle show sunspot_solr)```
 * Rename the ```solr``` folder to ```solr-original``` via ```mv solr solr-original```
 * Copy the ```example``` folder from the Solr distribution into the gem folder via ```cp -rf ~/Downloads/solr-4.1.0/example solr```
 
