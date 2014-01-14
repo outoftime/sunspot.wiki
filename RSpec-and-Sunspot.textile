@@ -5,7 +5,7 @@ If you want to prevent any test from running a Solr search, which you probably d
 <pre>
 require 'sunspot/rails/spec_helper'
 
-RSpec::Runner.configure do |config|
+RSpec.configure do |config|
   config.before(:each) do
     ::Sunspot.session = ::Sunspot::Rails::StubSessionProxy.new(::Sunspot.session)
   end
