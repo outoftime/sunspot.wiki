@@ -14,6 +14,8 @@ Recommended Guideline for configuring Solr with a Tomcat server: [[http://wiki.a
    - [java](http://cookbooks.opscode.com/cookbooks/java)
    - [jetty](http://github.com/theozaurus/chef-jetty)
    - [solr](http://github.com/theozaurus/chef-solr)
+ - For installing Solr with Tomcat (supporting multi core config) on Ubuntu see:
+   - [tomcat-solr](https://github.com/joost/tomcat-solr) as a starting point
 
 ## sunspot.yml
 <pre><code>production:
