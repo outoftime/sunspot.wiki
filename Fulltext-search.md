@@ -4,7 +4,7 @@ Fulltext search in Sunspot uses [Solr's dismax handler](http://wiki.apache.org/s
 
 ## Using fulltext search
 
-Initiating a fulltext search is as simple as calling the @keywords@ method inside a search block:
+Initiating a fulltext search is as simple as calling the `keywords` method inside a search block:
 
 <pre><code>Sunspot.search(Post) do
   keywords 'great pizza'
