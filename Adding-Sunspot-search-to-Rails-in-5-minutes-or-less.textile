@@ -106,13 +106,13 @@ Here's how we do it in ERB:
   <% @search.each_hit_with_result do |hit, post| %>
     <div class="result">
       <h2>
-        <%= h post.title %>
+        <%= post.title %>
       </h2>
       <h6>
-        <%= = (#{h hit.score}) %>
+        <%= #{hit.score} %>
       </h6>
       <p>
-        <%= h truncate(post.body, :length => 100) %>
+        <%= truncate(post.body, :length => 100) %>
       </p>
     </div>
   <% end %>
