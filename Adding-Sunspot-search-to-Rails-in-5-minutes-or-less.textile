@@ -89,7 +89,7 @@ Sunspot and Solr can do a lot more than simple keyword search, but since we'd li
   end
 end</code></pre>
 
-Our <code>@search</code> variable is assigned an object of class <code>Sunspot::Search</code>. Here's how we'll work with it in the view:
+Our <code>@search</code> variable is assigned an object of class <code>Sunspot::Search</code>. Here's how we'll work with it in the view in HAML:
 
 <pre><code>.results
   - @search.each_hit_with_result do |hit, post|
@@ -99,6 +99,28 @@ Our <code>@search</code> variable is assigned an object of class <code>Sunspot::
       %p= h truncate(post.body, :length => 100)
 .pagination
   = will_paginate(@search.results)</code></pre>
+
+Here's how we do it in ERB:
+
+<pre><code><div class="results">
+  <% @search.each_hit_with_result do |hit, post| %>
+    <div class="result">
+      <h2>
+        <%= h post.title %>
+      </h2>
+      <h6>
+        <%= = (#{h hit.score}) %>
+      </h6>
+      <p>
+        <%= h truncate(post.body, :length => 100) %>
+      </p>
+    </div>
+  <% end %>
+</div>
+<div class="pagination">
+  <%= will_paginate(@search.results) %>
+</div>
+</pre></code>
 
 And there you have it -- awesome fulltext search in your Rails app. Now you're up and running, but there's a lot more to learn -- be sure to check out all the sections of the wiki to find out about all the powerful things Solr and Sunspot can do.
 
